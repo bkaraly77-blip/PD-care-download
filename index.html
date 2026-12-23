@@ -4,44 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PD Care — تحميل التطبيق | Télécharger</title>
-  <meta name="description" content="PD Care v1.4.0 — رفيقك اليومي لمتابعة الغسيل البريتوني على أندرويد. مجاني، يعمل دون إنترنت، ويدعم فضاء المريض والممرض.">
+  <meta name="description" content="PD Care v1.4.0 — رفيقك اليومي لمتابعة الغسيل البريتوني على أندرويد مجاناً ودون إنترنت.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* ==========================================================================
-       1. Design Tokens & Base Reset
-       ========================================================================== */
     :root {
-      --teal-700: #0f766e;
-      --teal-600: #0d9488;
-      --teal-500: #14b8a6;
-      --teal-100: #ccfbf1;
-      --teal-50: #f0fdfa;
-      --bg-mint: #f4fbfa;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #14b8a6;
+      --primary-soft: #f0fdfa;
+      --primary-border: #99f6e4;
+      --bg: #f4fafa;
       --surface: #ffffff;
-      --slate-900: #0f172a;
-      --slate-800: #1e293b;
-      --slate-600: #475569;
-      --slate-500: #64748b;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
       --border: #e2e8f0;
-      --border-mint: #ccfbf1;
-      --amber-bg: #fffbeb;
-      --amber-border: #fde68a;
-      --amber-text: #92400e;
-      --shadow-sm: 0 4px 12px rgba(15, 118, 110, 0.06);
-      --shadow-md: 0 12px 32px rgba(15, 118, 110, 0.09);
-      --shadow-lg: 0 24px 48px rgba(15, 23, 42, 0.14);
-      --radius-sm: 10px;
+      --shadow-sm: 0 4px 14px rgba(15, 118, 110, 0.06);
+      --shadow-md: 0 12px 32px rgba(15, 118, 110, 0.10);
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.12);
+      --radius-lg: 22px;
       --radius-md: 16px;
-      --radius-lg: 24px;
-      --radius-full: 9999px;
-      --grad-primary: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
-      --grad-primary-hover: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
-      --container-max: 1180px;
+      --radius-sm: 12px;
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -49,16 +37,21 @@
 
     html {
       scroll-behavior: smooth;
-      font-size: 16px;
     }
 
     body {
-      font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
-      background: linear-gradient(180deg, var(--bg-mint) 0%, #ffffff 42%, var(--bg-mint) 100%);
-      color: var(--slate-900);
-      line-height: 1.65;
+      font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(20, 184, 166, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(15, 118, 110, 0.10), transparent 34%),
+        linear-gradient(180deg, #effaf9 0%, #f8fcfc 45%, #f3f8f8 100%);
+      color: var(--text);
+      line-height: 1.7;
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
+    }
+
+    html[lang="fr"] body {
+      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
     }
 
     a {
@@ -66,34 +59,22 @@
       text-decoration: none;
     }
 
-    button {
-      font-family: inherit;
-      cursor: pointer;
-    }
-
     .container {
       width: 100%;
-      max-width: var(--container-max);
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* ==========================================================================
-       2. Sticky Frosted-Glass Navbar
-       ========================================================================== */
+    /* ===== Navbar ===== */
     .navbar {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.82);
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.84);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(204, 251, 241, 0.85);
-      transition: box-shadow 0.25s ease;
-    }
-
-    .navbar.scrolled {
-      box-shadow: 0 6px 24px rgba(15, 118, 110, 0.08);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
     }
 
     .nav-inner {
@@ -108,805 +89,569 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      flex-shrink: 0;
     }
 
     .brand-icon {
       width: 44px;
       height: 44px;
-      border-radius: 13px;
-      background: var(--grad-primary);
+      border-radius: 14px;
+      background: linear-gradient(135deg, #14b8a6, #0f766e);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #ffffff;
-      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.28);
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
-    }
-
-    .brand-name {
-      font-size: 1.15rem;
       font-weight: 800;
-      color: var(--slate-900);
-      letter-spacing: -0.01em;
+      font-size: 17px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 8px 18px rgba(15, 118, 110, 0.25);
+      flex-shrink: 0;
     }
 
-    .brand-sub {
-      font-size: 0.78rem;
+    .brand-text strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-light);
       font-weight: 500;
-      color: var(--slate-500);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
       list-style: none;
     }
 
     .nav-links a {
-      font-size: 0.94rem;
+      font-size: 14px;
       font-weight: 600;
-      color: var(--slate-600);
+      color: var(--text-muted);
       transition: color 0.2s ease;
-      position: relative;
-      padding: 4px 0;
     }
 
     .nav-links a:hover {
-      color: var(--teal-700);
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -2px;
-      inset-inline-start: 0;
-      width: 0;
-      height: 2px;
-      background: var(--teal-600);
-      border-radius: 2px;
-      transition: width 0.25s ease;
-    }
-
-    .nav-links a:hover::after {
-      width: 100%;
+      color: var(--primary);
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
       gap: 10px;
-      flex-shrink: 0;
     }
 
-    .lang-toggle {
+    .lang-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--slate-800);
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--text);
       padding: 8px 14px;
-      border-radius: var(--radius-full);
-      font-size: 0.875rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
       font-weight: 600;
+      cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .lang-toggle:hover {
-      border-color: var(--teal-500);
-      color: var(--teal-700);
-      background: var(--teal-50);
+    .lang-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
     }
 
     .nav-cta {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--grad-primary);
+      background: linear-gradient(135deg, #0d9488, #0f766e);
       color: #ffffff;
       padding: 9px 18px;
-      border-radius: var(--radius-full);
-      font-size: 0.88rem;
+      border-radius: 12px;
+      font-size: 13.5px;
       font-weight: 700;
-      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.22);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 8px 18px rgba(15, 118, 110, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .nav-cta:hover {
-      background: var(--grad-primary-hover);
       transform: translateY(-1px);
-      box-shadow: 0 10px 20px rgba(15, 118, 110, 0.28);
+      box-shadow: 0 12px 24px rgba(15, 118, 110, 0.30);
     }
 
-    /* ==========================================================================
-       3. Hero Section
-       ========================================================================== */
+    /* ===== Hero ===== */
     .hero {
-      position: relative;
-      padding: 64px 0 84px;
-      overflow: hidden;
-    }
-
-    /* Subtle Ambient Radial Glows */
-    .hero::before,
-    .hero::after {
-      content: '';
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(70px);
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .hero::before {
-      width: 460px;
-      height: 460px;
-      background: rgba(20, 184, 166, 0.14);
-      top: -120px;
-      inset-inline-start: -100px;
-    }
-
-    .hero::after {
-      width: 420px;
-      height: 420px;
-      background: rgba(13, 148, 136, 0.11);
-      bottom: -80px;
-      inset-inline-end: -80px;
+      padding: 56px 0 72px;
     }
 
     .hero-grid {
-      position: relative;
-      z-index: 1;
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: 1.08fr 0.92fr;
       align-items: center;
       gap: 48px;
     }
 
-    .version-pill {
+    .version-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--teal-50);
-      border: 1px solid var(--teal-100);
-      color: var(--teal-700);
-      padding: 7px 16px;
-      border-radius: var(--radius-full);
-      font-size: 0.875rem;
+      background: #ffffff;
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
       font-weight: 700;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.08);
+      margin-bottom: 18px;
     }
 
-    .hero-title {
-      font-size: clamp(2rem, 3.8vw, 3.15rem);
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #14b8a6;
+      box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.2);
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 4.2vw, 48px);
       font-weight: 800;
-      color: var(--slate-900);
       line-height: 1.22;
-      margin-bottom: 18px;
+      color: var(--text);
+      margin-bottom: 16px;
       letter-spacing: -0.02em;
     }
 
-    .hero-title .accent {
-      background: var(--grad-primary);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    .hero h1 span {
+      color: var(--primary);
     }
 
-    .hero-subtitle {
-      font-size: 1.08rem;
-      color: var(--slate-600);
+    .hero-desc {
+      font-size: 16.5px;
+      color: var(--text-muted);
       max-width: 560px;
-      margin-bottom: 26px;
-      line-height: 1.75;
+      margin-bottom: 24px;
     }
 
-    .hero-highlights {
+    .hero-checks {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px 20px;
-      margin-bottom: 32px;
+      gap: 10px 18px;
       max-width: 520px;
+      margin-bottom: 28px;
     }
 
-    .highlight-item {
+    .check-item {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 0.95rem;
+      gap: 9px;
+      font-size: 14px;
       font-weight: 600;
-      color: var(--slate-800);
+      color: #1e293b;
     }
 
-    .check-circle {
+    .check-icon {
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: var(--teal-100);
-      color: var(--teal-700);
+      background: #ccfbf1;
+      color: var(--primary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .hero-cta-row {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 18px;
-      margin-bottom: 22px;
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
-    .btn-download-lg {
+    .btn-primary {
       display: inline-flex;
       align-items: center;
       gap: 14px;
-      background: var(--grad-primary);
+      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
       color: #ffffff;
-      padding: 14px 26px;
+      padding: 14px 24px;
       border-radius: 16px;
-      box-shadow: 0 14px 28px rgba(15, 118, 110, 0.26);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+      box-shadow: 0 14px 28px rgba(15, 118, 110, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .btn-download-lg:hover {
-      background: var(--grad-primary-hover);
+    .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 18px 34px rgba(15, 118, 110, 0.34);
+      box-shadow: 0 18px 34px rgba(15, 118, 110, 0.36);
     }
 
-    .btn-download-lg .btn-icons {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.16);
-      flex-shrink: 0;
-    }
-
-    .btn-download-lg .btn-labels {
+    .btn-primary-text {
       display: flex;
       flex-direction: column;
       text-align: start;
       line-height: 1.25;
     }
 
-    .btn-download-lg .btn-main {
-      font-size: 1.05rem;
+    .btn-primary-text strong {
+      font-size: 16.5px;
       font-weight: 700;
     }
 
-    .btn-download-lg .btn-sub {
-      font-size: 0.78rem;
-      font-weight: 500;
+    .btn-primary-text small {
+      font-size: 12px;
       opacity: 0.9;
+      font-weight: 500;
+      direction: ltr;
+      unicode-bidi: embed;
     }
 
-    .btn-secondary-link {
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--primary);
+      font-size: 14.5px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .trust-row span {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      color: var(--teal-700);
-      font-size: 0.96rem;
-      font-weight: 700;
-      padding: 10px 14px;
-      border-radius: 12px;
-      transition: background 0.2s ease, transform 0.2s ease;
     }
 
-    .btn-secondary-link:hover {
-      background: var(--teal-50);
-      transform: translateY(-1px);
-    }
-
-    .trust-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px 18px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--slate-500);
-    }
-
-    .trust-strip span {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .trust-strip .tick {
-      color: var(--teal-600);
-      font-weight: 800;
-    }
-
-    /* ==========================================================================
-       4. Dual-Phone Interactive Mockup (Pure HTML/CSS/SVG)
-       ========================================================================== */
-    .hero-visual {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 500px;
-      padding: 20px 10px;
-    }
-
+    /* ===== Phone Mockups Showcase ===== */
     .mockup-stage {
       position: relative;
-      width: 100%;
-      max-width: 500px;
-      height: 490px;
       display: flex;
       align-items: center;
       justify-content: center;
+      min-height: 470px;
+      padding: 16px 0;
+    }
+
+    .stage-glow {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.26) 0%, rgba(20, 184, 166, 0) 70%);
+      z-index: 0;
+    }
+
+    .phones-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 450px;
+      z-index: 1;
     }
 
     .phone {
       position: absolute;
-      width: 228px;
-      height: 446px;
+      width: 222px;
       background: #0f172a;
-      border-radius: 36px;
+      border-radius: 34px;
       padding: 9px;
-      box-shadow: 0 28px 54px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.14) inset;
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.35s ease;
     }
 
-    .phone-patient {
-      z-index: 3;
-      inset-inline-start: 22px;
-      top: 26px;
-      transform: rotate(-5deg);
+    .phone-back {
+      top: 4px;
+      inset-inline-start: 14px;
+      transform: rotate(-6deg);
+      z-index: 1;
     }
 
-    [dir="ltr"] .phone-patient {
-      transform: rotate(-5deg);
-    }
-
-    .phone-nurse {
+    .phone-front {
+      bottom: 8px;
+      inset-inline-end: 14px;
+      transform: rotate(5deg);
       z-index: 2;
-      inset-inline-end: 22px;
-      top: 6px;
-      transform: rotate(6deg) scale(0.95);
     }
 
-    .mockup-stage:hover .phone-patient {
-      transform: rotate(-3deg) translateY(-6px);
+    html[dir="ltr"] .phone-back {
+      transform: rotate(6deg);
     }
 
-    .mockup-stage:hover .phone-nurse {
-      transform: rotate(4deg) scale(0.96) translateY(-4px);
+    html[dir="ltr"] .phone-front {
+      transform: rotate(-5deg);
+    }
+
+    .phones-wrap:hover .phone-back {
+      transform: translateY(-6px) rotate(-4deg);
+    }
+
+    .phones-wrap:hover .phone-front {
+      transform: translateY(-6px) rotate(3deg);
     }
 
     .phone-screen {
-      width: 100%;
-      height: 100%;
       background: #f8fafc;
-      border-radius: 28px;
+      border-radius: 26px;
       overflow: hidden;
+      min-height: 376px;
       display: flex;
       flex-direction: column;
-      position: relative;
     }
 
     .phone-notch {
-      width: 72px;
-      height: 16px;
+      width: 78px;
+      height: 15px;
       background: #0f172a;
       border-radius: 0 0 12px 12px;
       margin: 0 auto;
-      position: relative;
-      z-index: 5;
     }
 
-    /* Patient Screen UI */
-    .p-header {
-      padding: 10px 14px 8px;
+    .screen-header-teal {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: #ffffff;
+      padding: 0 14px 14px;
+    }
+
+    .screen-header-light {
+      background: #ffffff;
+      padding: 0 14px 10px;
+      border-bottom: 1px solid #eef2f6;
+    }
+
+    .screen-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-top: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #ffffff;
     }
 
-    .p-header-title {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--slate-900);
-    }
-
-    .p-bell {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--teal-50);
-      color: var(--teal-700);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .p-body {
-      padding: 10px 14px;
-      flex: 1;
+    .screen-body {
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 10px;
+      gap: 9px;
+      flex: 1;
     }
 
-    .ring-gauge {
+    .ring-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .ring-svg-wrap {
       position: relative;
-      width: 118px;
-      height: 118px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .ring-gauge svg {
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 6px;
     }
 
     .ring-center {
       position: absolute;
-      text-align: center;
-      line-height: 1.2;
-    }
-
-    .ring-label {
-      font-size: 0.62rem;
-      font-weight: 600;
-      color: var(--slate-500);
-      display: block;
-    }
-
-    .ring-val {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--teal-700);
-      display: block;
-      margin-top: 2px;
-    }
-
-    .status-pill-ui {
-      width: 100%;
-      background: var(--teal-50);
-      border: 1px solid var(--teal-100);
-      border-radius: 12px;
-      padding: 8px 10px;
-      text-align: center;
-    }
-
-    .status-pill-ui strong {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--teal-700);
-      font-weight: 700;
-    }
-
-    .status-pill-ui span {
-      font-size: 0.6rem;
-      color: var(--slate-500);
-    }
-
-    .stat-row-ui {
-      width: 100%;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .stat-row-ui .lbl {
-      font-size: 0.64rem;
-      color: var(--slate-500);
-      font-weight: 600;
-    }
-
-    .stat-row-ui .val {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--teal-700);
-    }
-
-    .p-tabs {
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 8px 10px 10px;
-      background: #ffffff;
-      border-top: 1px solid var(--border);
-    }
-
-    .p-tab {
+      inset: 0;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      font-size: 0.56rem;
-      font-weight: 600;
-      color: var(--slate-500);
-    }
-
-    .p-tab.active {
-      color: var(--teal-700);
-    }
-
-    /* Nurse Screen UI */
-    .n-header {
-      background: var(--grad-primary);
-      color: #ffffff;
-      padding: 12px 14px 16px;
-    }
-
-    .n-header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 4px;
-    }
-
-    .n-header-title {
-      font-size: 0.8rem;
-      font-weight: 800;
-    }
-
-    .n-header-sub {
-      font-size: 0.62rem;
-      opacity: 0.88;
-    }
-
-    .n-body {
-      padding: 10px 12px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .n-patient-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-
-    .n-avatar {
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
-      background: var(--teal-100);
-      color: var(--teal-700);
-      font-size: 0.68rem;
-      font-weight: 800;
-      display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      line-height: 1.15;
     }
 
-    .n-p-info {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .ring-center strong {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
     }
 
-    .n-p-name {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--slate-900);
-      display: block;
+    .ring-center span {
+      font-size: 9.5px;
+      color: var(--text-light);
     }
 
-    .n-p-meta {
-      font-size: 0.58rem;
-      color: var(--slate-500);
-    }
-
-    .n-badge {
-      font-size: 0.58rem;
-      font-weight: 700;
-      color: var(--teal-700);
-      background: var(--teal-50);
-      border: 1px solid var(--teal-100);
-      padding: 2px 7px;
-      border-radius: 99px;
-    }
-
-    .n-chart-card {
+    .mini-card {
       background: #ffffff;
-      border: 1px solid var(--border);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 11px;
+    }
+
+    .mini-card-soft {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+    }
+
+    .mini-label {
+      color: var(--text-light);
+      font-size: 10px;
+      margin-bottom: 2px;
+    }
+
+    .mini-value {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .mini-chart {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
       border-radius: 12px;
       padding: 10px;
     }
 
-    .n-chart-title {
-      font-size: 0.66rem;
-      font-weight: 700;
-      color: var(--slate-800);
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .n-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      margin-top: auto;
-    }
-
-    .n-action-btn {
-      background: var(--teal-50);
-      border: 1px solid var(--teal-100);
-      color: var(--teal-700);
-      border-radius: 10px;
-      padding: 7px 6px;
-      font-size: 0.6rem;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    /* Floating Glassmorphism Badges */
-    .float-badge {
-      position: absolute;
-      z-index: 6;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(204, 251, 241, 0.95);
-      box-shadow: 0 14px 32px rgba(15, 118, 110, 0.14);
-      border-radius: 14px;
-      pointer-events: none;
-    }
-
-    .float-top {
-      top: 46px;
-      inset-inline-end: 8px;
-      padding: 9px 14px;
+    .mini-patient-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
+      justify-content: space-between;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 10.5px;
+    }
+
+    .status-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #ccfbf1;
+      color: #0f766e;
       font-weight: 700;
-      color: var(--slate-900);
+      font-size: 9.5px;
+    }
+
+    .float-badge {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
       animation: floatY 4.5s ease-in-out infinite;
     }
 
-    .float-top .dot-check {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #10b981;
-      color: #ffffff;
+    .float-top {
+      top: 56px;
+      inset-inline-start: -10px;
+    }
+
+    .float-bottom {
+      bottom: 42px;
+      inset-inline-end: -8px;
+      animation-delay: 1.5s;
+    }
+
+    .float-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: #ccfbf1;
+      color: var(--primary);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .float-bottom-left {
-      bottom: 58px;
-      inset-inline-start: -8px;
-      padding: 10px 14px;
-      width: 156px;
-      animation: floatY 5.2s ease-in-out infinite 0.6s;
-    }
-
-    .float-bl-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--slate-800);
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 6px;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 7px;
-      background: var(--teal-100);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      width: 78%;
-      height: 100%;
-      background: var(--grad-primary);
-      border-radius: 99px;
-    }
-
-    .float-bottom-right {
-      bottom: 42px;
-      inset-inline-end: 10px;
-      padding: 10px 12px;
-      width: 128px;
-      animation: floatY 4.8s ease-in-out infinite 1.2s;
-    }
-
     @keyframes floatY {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
     }
 
-    /* ==========================================================================
-       5. Shared Section Styling
-       ========================================================================== */
-    section.section {
-      padding: 76px 0;
+    /* ===== Sections ===== */
+    section.block {
+      padding: 48px 0;
     }
 
-    .section-header {
+    .section-head {
       text-align: center;
       max-width: 680px;
-      margin: 0 auto 44px;
+      margin: 0 auto 34px;
     }
 
-    .section-title {
-      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+    .section-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(24px, 3vw, 32px);
       font-weight: 800;
-      color: var(--slate-900);
-      margin-bottom: 12px;
-      letter-spacing: -0.015em;
+      color: var(--text);
+      margin-bottom: 10px;
     }
 
-    .section-desc {
-      font-size: 1rem;
-      color: var(--slate-600);
-      line-height: 1.7;
+    .section-head p {
+      font-size: 15px;
+      color: var(--text-muted);
     }
 
-    /* ==========================================================================
-       6. Demo Accounts Section (#demo)
-       ========================================================================== */
-    .demo-section {
-      background: linear-gradient(180deg, rgba(240, 253, 250, 0.55) 0%, #ffffff 100%);
-      border-top: 1px solid rgba(204, 251, 241, 0.7);
-      border-bottom: 1px solid rgba(204, 251, 241, 0.7);
-    }
-
+    /* ===== Demo Accounts ===== */
     .demo-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-      max-width: 880px;
-      margin: 0 auto;
+      gap: 20px;
     }
 
     .demo-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-md);
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .demo-card:hover {
       transform: translateY(-3px);
-      border-color: var(--teal-500);
+      box-shadow: var(--shadow-md);
     }
 
     .demo-card-head {
@@ -914,285 +659,303 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 22px;
-      flex-wrap: wrap;
+      margin-bottom: 18px;
     }
 
-    .demo-role-title {
+    .demo-title-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--slate-900);
+      gap: 12px;
     }
 
-    .demo-role-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--teal-50);
-      color: var(--teal-700);
-      display: inline-flex;
+    .demo-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
-    .demo-pill {
-      background: var(--teal-50);
-      border: 1px solid var(--teal-100);
-      color: var(--teal-700);
-      padding: 5px 12px;
-      border-radius: var(--radius-full);
-      font-size: 0.78rem;
+    .demo-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .demo-sub {
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    .role-badge {
+      background: #f0fdfa;
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      font-size: 12px;
       font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .cred-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .cred-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       background: #f8fafc;
-      border: 1px solid var(--border);
+      border: 1px solid #e2e8f0;
       border-radius: 12px;
-      padding: 11px 14px;
-      margin-bottom: 12px;
-    }
-
-    .cred-row:last-child {
-      margin-bottom: 0;
+      padding: 10px 14px;
     }
 
     .cred-label {
-      font-size: 0.9rem;
+      font-size: 13.5px;
       font-weight: 600;
-      color: var(--slate-600);
+      color: var(--text-muted);
     }
 
-    .cred-value-group {
+    .cred-right {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
     .code-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
       background: #ffffff;
       border: 1px solid #cbd5e1;
+      padding: 3px 10px;
       border-radius: 8px;
-      padding: 4px 11px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--slate-900);
       direction: ltr;
-      unicode-bidi: isolate;
     }
 
     .copy-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      gap: 4px;
       background: #ffffff;
-      border: 1px solid var(--border);
-      color: var(--slate-600);
-      transition: all 0.2s ease;
+      border: 1px solid #cbd5e1;
+      color: var(--primary);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
     }
 
     .copy-btn:hover {
-      border-color: var(--teal-600);
-      color: var(--teal-700);
-      background: var(--teal-50);
-    }
-
-    .copy-btn.copied {
-      background: var(--teal-600);
-      border-color: var(--teal-600);
+      background: var(--primary);
+      border-color: var(--primary);
       color: #ffffff;
     }
 
-    .demo-info-bar {
-      max-width: 880px;
-      margin: 24px auto 0;
-      background: var(--teal-50);
-      border: 1px solid var(--teal-100);
-      border-radius: 14px;
-      padding: 14px 18px;
+    .demo-hint-banner {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #f0fdfa, #ecfeff);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      font-size: 0.92rem;
-      color: var(--teal-700);
-      font-weight: 500;
+      font-size: 14px;
+      color: #134e4a;
     }
 
-    .demo-info-bar svg {
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    /* ==========================================================================
-       7. Key Features Section (#features)
-       ========================================================================== */
+    /* ===== Features Grid ===== */
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
     }
 
     .feature-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 26px 22px;
+      padding: 22px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
     .feature-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--teal-100);
+      transform: translateY(-3px);
+      border-color: var(--primary-border);
     }
 
     .feature-icon {
-      width: 50px;
-      height: 50px;
+      width: 46px;
+      height: 46px;
       border-radius: 14px;
-      background: var(--teal-50);
-      border: 1px solid var(--teal-100);
-      color: var(--teal-700);
+      background: var(--primary-soft);
+      color: var(--primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
-    .feature-title {
-      font-size: 1.06rem;
+    .feature-card h3 {
+      font-size: 16px;
       font-weight: 700;
-      color: var(--slate-900);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+      color: var(--text);
     }
 
-    .feature-text {
-      font-size: 0.92rem;
-      color: var(--slate-600);
+    .feature-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
       line-height: 1.65;
     }
 
-    /* ==========================================================================
-       8. Installation Guide Section (#install)
-       ========================================================================== */
-    .install-section {
-      background: linear-gradient(180deg, #ffffff 0%, var(--bg-mint) 100%);
+    /* ===== Install Steps ===== */
+    .install-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
     }
 
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
-      margin-bottom: 26px;
+      gap: 18px;
+      margin-bottom: 22px;
     }
 
     .step-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
       border-radius: var(--radius-md);
-      padding: 26px 22px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      padding: 20px;
     }
 
-    .step-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--grad-primary);
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #14b8a6, #0f766e);
       color: #ffffff;
-      font-size: 1.1rem;
-      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 14px rgba(15, 118, 110, 0.22);
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 12px;
     }
 
-    .step-text {
-      font-size: 0.95rem;
-      color: var(--slate-800);
-      line-height: 1.7;
+    .step-card h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
     }
 
-    .security-callout {
-      background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
-      color: var(--amber-text);
-      border-radius: var(--radius-md);
-      padding: 18px 22px;
+    .step-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .note-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      border-radius: 14px;
+      padding: 15px 18px;
       display: flex;
       align-items: flex-start;
-      gap: 14px;
-      font-size: 0.94rem;
-      line-height: 1.7;
-      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.08);
+      gap: 12px;
+      font-size: 13.5px;
     }
 
-    .security-callout svg {
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    /* ==========================================================================
-       9. Footer
-       ========================================================================== */
-    .footer {
-      background: #ffffff;
-      border-top: 1px solid var(--border);
-      padding: 36px 0;
-    }
-
-    .footer-inner {
+    /* ===== Bottom CTA ===== */
+    .cta-box {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 36px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 24px;
       flex-wrap: wrap;
-      gap: 20px;
+      box-shadow: 0 20px 44px rgba(15, 118, 110, 0.26);
     }
 
-    .footer-meta {
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--slate-600);
+    .cta-box h2 {
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 800;
+      margin-bottom: 6px;
     }
 
-    /* ==========================================================================
-       10. Copy Toast Notification
-       ========================================================================== */
+    .cta-box p {
+      font-size: 14.5px;
+      opacity: 0.9;
+      max-width: 560px;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      color: var(--primary);
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-size: 15.5px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      padding: 32px 0 42px;
+      text-align: center;
+      color: var(--text-light);
+      font-size: 13.5px;
+    }
+
+    /* ===== Toast ===== */
     .toast {
       position: fixed;
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: var(--slate-900);
+      background: #0f172a;
       color: #ffffff;
-      padding: 10px 20px;
-      border-radius: var(--radius-full);
-      font-size: 0.88rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
       font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 200;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 100;
     }
 
     .toast.show {
@@ -1200,360 +963,268 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* ==========================================================================
-       11. Responsive Breakpoints
-       ========================================================================== */
-    @media (max-width: 1024px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 36px;
-      }
-
-      .hero-subtitle,
-      .hero-highlights {
-        margin-inline: auto;
-      }
-
-      .hero-highlights {
-        text-align: start;
-      }
-
-      .hero-cta-row,
-      .trust-strip {
-        justify-content: center;
-      }
-
-      .features-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .steps-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 768px) {
+    /* ===== Responsive ===== */
+    @media (max-width: 960px) {
       .nav-links {
         display: none;
       }
-
-      .nav-inner {
-        height: 66px;
+      .hero {
+        padding: 36px 0 48px;
       }
-
-      .nav-cta span {
-        display: none;
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
       }
-
-      .nav-cta {
-        padding: 9px 12px;
+      .hero-content {
+        text-align: center;
       }
-
+      .hero-desc {
+        margin-inline: auto;
+      }
+      .hero-checks {
+        margin-inline: auto;
+        text-align: start;
+      }
+      .hero-actions,
+      .trust-row {
+        justify-content: center;
+      }
+      .features-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
       .demo-grid {
         grid-template-columns: 1fr;
       }
-
-      .features-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        padding: 40px 0 60px;
-      }
-
-      .hero-visual {
-        min-height: 430px;
-      }
-
-      .mockup-stage {
-        transform: scale(0.84);
-        transform-origin: center top;
-        height: 415px;
-      }
-
-      .footer-inner {
-        flex-direction: column;
-        text-align: center;
-      }
     }
 
-    @media (max-width: 440px) {
-      .hero-highlights {
+    @media (max-width: 520px) {
+      .nav-cta span {
+        display: none;
+      }
+      .nav-cta {
+        padding: 9px 11px;
+      }
+      .hero-checks {
         grid-template-columns: 1fr;
+        max-width: 280px;
       }
-
-      .mockup-stage {
-        transform: scale(0.72);
-        height: 360px;
+      .phones-wrap {
+        transform: scale(0.86);
+        height: 410px;
       }
-
-      .hero-visual {
-        min-height: 365px;
+      .float-top {
+        inset-inline-start: 0;
+      }
+      .float-bottom {
+        inset-inline-end: 0;
+      }
+      .install-shell {
+        padding: 22px 18px;
+      }
+      .cta-box {
+        padding: 28px 20px;
       }
     }
   </style>
 </head>
-<body id="top">
+<body>
 
-  <!-- ========================================================================
-       STICKY NAVBAR
-       ======================================================================== -->
-  <header class="navbar" id="navbar">
+  <!-- Navbar -->
+  <header class="navbar">
     <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="PD Care Home">
-        <div class="brand-icon">
-          <!-- Heart / Medical Pulse SVG -->
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-            <path d="M7 11h2l1.5-3 2 6 1.5-3h3"/>
-          </svg>
-        </div>
+      <a href="#top" class="brand">
+        <div class="brand-icon">PD</div>
         <div class="brand-text">
-          <span class="brand-name">PD Care</span>
-          <span class="brand-sub" data-i18n="brandSub">رفيقك اليومي</span>
+          <strong>PD Care</strong>
+          <span id="brandTag">رفيقك اليومي للغسيل البريتوني</span>
         </div>
       </a>
 
-      <nav aria-label="Main Navigation">
-        <ul class="nav-links">
-          <li><a href="#top" data-i18n="navHome">الرئيسية</a></li>
-          <li><a href="#features" data-i18n="navFeatures">المميزات</a></li>
-          <li><a href="#demo" data-i18n="navDemo">الحسابات التجريبية</a></li>
-          <li><a href="#install" data-i18n="navInstall">طريقة التثبيت</a></li>
-        </ul>
-      </nav>
+      <ul class="nav-links">
+        <li><a href="#demo" id="navDemo">الحسابات التجريبية</a></li>
+        <li><a href="#features" id="navFeatures">المميزات</a></li>
+        <li><a href="#install" id="navInstall">طريقة التثبيت</a></li>
+      </ul>
 
       <div class="nav-actions">
-        <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M2 12h20"/>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-          </svg>
-          <span id="langLabel">Français</span>
+        <button class="lang-btn" id="langBtn" onclick="toggleLang()" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="langBtnText">Français</span>
         </button>
-
         <a class="nav-cta" href="https://github.com/bkaraly77-blip/PD-care-download/releases/download/v1.4.0/PD_Care_v1.4.0.apk">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          <span data-i18n="navDownload">تحميل التطبيق</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="navDownload">تحميل التطبيق</span>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- ========================================================================
-       HERO SECTION
-       ======================================================================== -->
-  <main>
+  <main id="top">
+    <!-- Hero Section -->
     <section class="hero">
       <div class="container hero-grid">
-        <!-- Text Column -->
         <div class="hero-content">
-          <div class="version-pill" data-i18n-html="versionPill">
-            ✨ الإصدار <bdi dir="ltr">v1.4.0</bdi> • متوفر الآن للأندرويد
+          <div class="version-badge">
+            <span class="badge-dot"></span>
+            <span id="versionBadge">الإصدار v1.4.0 • متوفر الآن للأندرويد</span>
           </div>
 
-          <h1 class="hero-title" data-i18n-html="heroTitle">
-            <span class="accent"><bdi dir="ltr">PD Care</bdi></span> — رفيقك اليومي لمتابعة الغسيل البريتوني
-          </h1>
+          <h1 id="heroTitle"><span>PD Care</span> — رفيقك اليومي لمتابعة الغسيل البريتوني</h1>
 
-          <p class="hero-subtitle" data-i18n="heroSubtitle">
-            تطبيق مجاني وعملي لمساعدة مرضى الفشل الكلوي والممرضين في متابعة دورات الغسيل البريتوني، كميات السوائل، والمؤشرات الحيوية يومياً بكل سهولة وأمان.
+          <p class="hero-desc" id="heroDesc">
+            تطبيق ذكي ومجاني يساعد مرضى الغسيل البريتوني والممرضين على تسجيل الدورات اليومية، متابعة كمية السائل المستخرج (UF)، وتقييم المؤشرات السريرية بأمان تام ودون الحاجة إلى إنترنت.
           </p>
 
-          <div class="hero-highlights">
-            <div class="highlight-item">
-              <span class="check-circle">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <div class="hero-checks">
+            <div class="check-item">
+              <span class="check-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
               </span>
-              <span data-i18n="hl1">مجاني 100%</span>
+              <span id="f1">مجاني 100%</span>
             </div>
-            <div class="highlight-item">
-              <span class="check-circle">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div class="check-item">
+              <span class="check-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
               </span>
-              <span data-i18n="hl2">يعمل دون إنترنت</span>
+              <span id="f2">يعمل دون إنترنت</span>
             </div>
-            <div class="highlight-item">
-              <span class="check-circle">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div class="check-item">
+              <span class="check-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
               </span>
-              <span data-i18n="hl3">بياناتك آمنة على هاتفك</span>
+              <span id="f3">بياناتك تبقى على هاتفك</span>
             </div>
-            <div class="highlight-item">
-              <span class="check-circle">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div class="check-item">
+              <span class="check-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
               </span>
-              <span data-i18n="hl4">فضاء المريض والممرض</span>
+              <span id="f4">فضاء المريض والممرض</span>
             </div>
           </div>
 
-          <div class="hero-cta-row">
-            <a class="btn-download-lg" href="https://github.com/bkaraly77-blip/PD-care-download/releases/download/v1.4.0/PD_Care_v1.4.0.apk">
-              <span class="btn-icons">
-                <!-- Android + Download SVG -->
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                  <polyline points="7 10 12 15 17 10"/>
-                  <line x1="12" y1="15" x2="12" y2="3"/>
-                </svg>
-              </span>
-              <span class="btn-labels">
-                <span class="btn-main" data-i18n="ctaMain">تحميل التطبيق للأندرويد</span>
-                <span class="btn-sub"><bdi dir="ltr">Android APK • v1.4.0</bdi></span>
+          <div class="hero-actions">
+            <a class="btn-primary" href="https://github.com/bkaraly77-blip/PD-care-download/releases/download/v1.4.0/PD_Care_v1.4.0.apk">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span class="btn-primary-text">
+                <strong id="btnText">تحميل التطبيق لأندرويد</strong>
+                <small>Android APK • v1.4.0</small>
               </span>
             </a>
 
-            <a href="#demo" class="btn-secondary-link" data-i18n="ctaSecondary">
-              أو تصفح الحسابات التجريبية ↓
+            <a class="btn-secondary" href="#demo" id="demoJumpBtn">
+              <span id="demoJumpText">تصفح الحسابات التجريبية</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
             </a>
           </div>
 
-          <div class="trust-strip">
-            <span><span class="tick">✓</span> <span data-i18n="trust1">آمن بالكامل</span></span>
-            <span><span class="tick">✓</span> <span data-i18n="trust2">خفيف وسريع</span></span>
-            <span><span class="tick">✓</span> <span data-i18n="trust3">ثنائي اللغة (العربية / الفرنسية)</span></span>
+          <div class="trust-row">
+            <span id="t1">✓ آمن ومحلي بالكامل</span>
+            <span id="t2">✓ عربي / فرنسي</span>
+            <span id="t3">✓ متوافق مع هواتف Android</span>
           </div>
         </div>
 
-        <!-- Dual-Phone Interactive Mockup Column -->
-        <div class="hero-visual" aria-hidden="true">
-          <div class="mockup-stage">
+        <!-- Visual Phone Showcase -->
+        <div class="mockup-stage" aria-hidden="true">
+          <div class="stage-glow"></div>
+          <div class="phones-wrap">
 
-            <!-- Floating Badge 1: Top -->
+            <!-- Floating Toast 1 -->
             <div class="float-badge float-top">
-              <span class="dot-check">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span class="float-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
               </span>
-              <span data-i18n="floatSaved">تم تسجيل الدورة بنجاح</span>
+              <span id="floatToast1">تم تسجيل الدورة بنجاح</span>
             </div>
 
-            <!-- Phone 1: Patient Dashboard -->
-            <div class="phone phone-patient">
+            <!-- Phone Back: Nurse Space -->
+            <div class="phone phone-back">
               <div class="phone-screen">
-                <div class="phone-notch"></div>
-                <div class="p-header">
-                  <span class="p-header-title" data-i18n="mockPatientTitle">لوحة تحكم المريض</span>
-                  <span class="p-bell">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                  </span>
+                <div class="screen-header-teal">
+                  <div class="phone-notch"></div>
+                  <div class="screen-title">
+                    <span id="mockNurseTitle">فضاء الممرض</span>
+                    <span style="font-size:10px;opacity:0.85;">v1.4</span>
+                  </div>
                 </div>
-
-                <div class="p-body">
-                  <!-- Circular Progress Ring -->
-                  <div class="ring-gauge">
-                    <svg viewBox="0 0 120 120">
-                      <circle cx="60" cy="60" r="48" fill="none" stroke="#e2e8f0" stroke-width="10"/>
-                      <circle cx="60" cy="60" r="48" fill="none" stroke="#0d9488" stroke-width="10" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="72"/>
-                    </svg>
-                    <div class="ring-center">
-                      <span class="ring-label" data-i18n="mockCurrentCycle">الدورة الحالية</span>
-                      <span class="ring-val" data-i18n="mockVolumeVal">1200 مل</span>
+                <div class="screen-body">
+                  <div class="mini-patient-row">
+                    <div>
+                      <strong style="display:block;font-size:11px;">PD-001</strong>
+                      <span style="color:#64748b;font-size:9.5px;" id="mockPatientStatus">متابعة مستقرة</span>
                     </div>
+                    <span class="status-pill" id="mockStatusOk">مستقر</span>
                   </div>
 
-                  <div class="status-pill-ui">
-                    <strong data-i18n="mockStatusTitle">غسيل بريتوني مستقر</strong>
-                    <span data-i18n="mockStatusSub">التبادل اليومي ضمن المعدل الطبيعي</span>
-                  </div>
-
-                  <div class="stat-row-ui">
-                    <span class="lbl" data-i18n="mockUfLabel">السائل المستخرج</span>
-                    <span class="val" dir="ltr" data-i18n="mockUfVal">+1550 مل</span>
-                  </div>
-                </div>
-
-                <div class="p-tabs">
-                  <div class="p-tab active">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-                    <span data-i18n="mockTabHome">الرئيسية</span>
-                  </div>
-                  <div class="p-tab">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-                    <span data-i18n="mockTabCycles">الدورات</span>
-                  </div>
-                  <div class="p-tab">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                    <span data-i18n="mockTabProfile">ملفي</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Phone 2: Nurse Space -->
-            <div class="phone phone-nurse">
-              <div class="phone-screen">
-                <div class="n-header">
-                  <div class="phone-notch" style="margin-bottom: 8px; opacity: 0.35;"></div>
-                  <div class="n-header-top">
-                    <span class="n-header-title" data-i18n="mockNurseTitle">فضاء الممرض</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
-                  </div>
-                  <div class="n-header-sub" data-i18n="mockNurseSub">متابعة المرضى والملفات</div>
-                </div>
-
-                <div class="n-body">
-                  <div class="n-patient-card">
-                    <div class="n-p-info">
-                      <span class="n-avatar">PD</span>
-                      <div>
-                        <span class="n-p-name"><bdi dir="ltr">PD-001</bdi></span>
-                        <span class="n-p-meta" data-i18n="mockPatientActive">نشط • 4 دورات</span>
-                      </div>
-                    </div>
-                    <span class="n-badge" data-i18n="mockStable">مستقر</span>
-                  </div>
-
-                  <div class="n-chart-card">
-                    <div class="n-chart-title">
-                      <span data-i18n="mockTrendTitle">المستوى اليومي</span>
-                      <span style="color: var(--teal-600);" dir="ltr">UF</span>
-                    </div>
-                    <!-- Inline SVG Area/Line Chart -->
+                  <div class="mini-chart">
+                    <div class="mini-label" id="mockUfChartLabel">منحنى السائل المستخرج (14 يوماً)</div>
                     <svg viewBox="0 0 180 68" width="100%" height="68" fill="none">
                       <defs>
                         <linearGradient id="ufGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.35"/>
+                          <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.32"/>
                           <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
                         </linearGradient>
                       </defs>
-                      <path d="M4 52 C28 46, 44 26, 68 32 C92 38, 114 14, 138 22 C154 27, 166 16, 176 12 L176 64 L4 64 Z" fill="url(#ufGrad)"/>
-                      <path d="M4 52 C28 46, 44 26, 68 32 C92 38, 114 14, 138 22 C154 27, 166 16, 176 12" stroke="#0d9488" stroke-width="2.6" stroke-linecap="round"/>
-                      <circle cx="68" cy="32" r="3" fill="#0f766e"/>
-                      <circle cx="138" cy="22" r="3" fill="#0f766e"/>
-                      <circle cx="176" cy="12" r="3.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+                      <path d="M6 52 L34 40 L64 44 L94 26 L124 30 L152 18 L174 22 L174 64 L6 64 Z" fill="url(#ufGrad)"/>
+                      <path d="M6 52 L34 40 L64 44 L94 26 L124 30 L152 18 L174 22" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <circle cx="94" cy="26" r="3.5" fill="#0f766e"/>
+                      <circle cx="152" cy="18" r="3.5" fill="#0f766e"/>
                     </svg>
                   </div>
 
-                  <div class="n-actions">
-                    <div class="n-action-btn" data-i18n="mockActionQr">بطاقة QR</div>
-                    <div class="n-action-btn" data-i18n="mockActionNew">+ مريض جديد</div>
+                  <div class="mini-card mini-card-soft">
+                    <div class="mini-label" id="mockQrLabel">بطاقة تفعيل سريعة</div>
+                    <div class="mini-value" style="color:#0f766e;font-size:11px;" id="mockQrSub">QR Code + ملف مشفّر</div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Floating Badge 2: Bottom Left -->
-            <div class="float-badge float-bottom-left">
-              <div class="float-bl-label">
-                <span data-i18n="floatFluid">مستوى السوائل</span>
-                <span style="color: var(--teal-700);">78%</span>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill"></div>
+            <!-- Phone Front: Patient Space -->
+            <div class="phone phone-front">
+              <div class="phone-screen">
+                <div class="screen-header-light">
+                  <div class="phone-notch"></div>
+                  <div class="screen-title" style="color:#0f172a;">
+                    <span id="mockPatientTitle">لوحة تحكم المريض</span>
+                    <span style="width:8px;height:8px;border-radius:50%;background:#14b8a6;display:inline-block;"></span>
+                  </div>
+                </div>
+                <div class="screen-body">
+                  <div class="ring-box">
+                    <div class="ring-svg-wrap">
+                      <svg viewBox="0 0 100 100" width="92" height="92">
+                        <circle cx="50" cy="50" r="40" fill="none" stroke="#e2e8f0" stroke-width="9"/>
+                        <circle cx="50" cy="50" r="40" fill="none" stroke="#0f766e" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="64" transform="rotate(-90 50 50)"/>
+                      </svg>
+                      <div class="ring-center">
+                        <span>UF</span>
+                        <strong>+1250 ml</strong>
+                      </div>
+                    </div>
+                    <div style="font-size:10.5px;font-weight:700;color:#0f766e;" id="mockCycles">3 / 4 دورات اليوم</div>
+                  </div>
+
+                  <div class="mini-card mini-card-soft">
+                    <div class="mini-label" id="mockFluidLabel">حالة التصفية اليومية</div>
+                    <div class="mini-value" style="color:#0f766e;" id="mockFluidVal">توازن سوائل جيد</div>
+                  </div>
+
+                  <div class="mini-card">
+                    <div class="mini-label" id="mockStockLabel">مخزون الأكياس</div>
+                    <div class="mini-value" id="mockStockVal">28 كيس • كافٍ لـ 7 أيام</div>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <!-- Floating Badge 3: Bottom Right -->
-            <div class="float-badge float-bottom-right">
-              <svg viewBox="0 0 110 34" width="100%" height="34" fill="none">
-                <path d="M2 20 L20 20 L28 8 L38 28 L48 14 L56 20 L74 20 L82 6 L92 26 L100 18 L108 18" stroke="#0d9488" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+            <!-- Floating Toast 2 -->
+            <div class="float-badge float-bottom">
+              <span class="float-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <span id="floatToast2">خصوصية محلية 100%</span>
             </div>
 
           </div>
@@ -1561,452 +1232,406 @@
       </div>
     </section>
 
-    <!-- ========================================================================
-         DEMO ACCOUNTS SECTION (#demo)
-         ======================================================================== -->
-    <section class="section demo-section" id="demo">
+    <!-- Demo Accounts Section -->
+    <section class="block" id="demo">
       <div class="container">
-        <div class="section-header">
-          <h2 class="section-title" data-i18n="demoTitle">حسابات تجريبية جاهزة للمعاينة</h2>
-          <p class="section-desc" data-i18n="demoDesc">
-            يمكنك الدخول مباشرةً لاستكشاف التطبيق أو استخدام زر «بيانات تجريبية» داخل شاشة الدخول:
-          </p>
+        <div class="section-head">
+          <span class="section-tag" id="demoTag">معاينة فورية</span>
+          <h2 id="demoTitle">حسابات تجريبية جاهزة للمعاينة</h2>
+          <p id="demoDesc">يمكنك الدخول مباشرةً لاستكشاف التطبيق أو استخدام زر «بيانات تجريبية» داخل شاشة الدخول:</p>
         </div>
 
         <div class="demo-grid">
-          <!-- Patient Demo Card -->
+          <!-- Patient Demo -->
           <div class="demo-card">
             <div class="demo-card-head">
-              <div class="demo-role-title">
-                <span class="demo-role-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                </span>
-                <span data-i18n="patientRole">فضاء المريض</span>
+              <div class="demo-title-wrap">
+                <div class="demo-avatar">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <div>
+                  <h3 id="patientRole">فضاء المريض</h3>
+                  <div class="demo-sub" id="patientSub">تسجيل الدورات، السوائل، والنظافة اليومية</div>
+                </div>
               </div>
-              <span class="demo-pill" data-i18n="patientBadge">حساب مريض تجريبي</span>
+              <span class="role-badge" id="patientBadge">حساب مريض</span>
             </div>
 
-            <div class="cred-row">
-              <span class="cred-label" data-i18n="idLabel">المعرّف</span>
-              <div class="cred-value-group">
-                <span class="code-pill" dir="ltr">PD-001</span>
-                <button type="button" class="copy-btn" data-copy="PD-001" aria-label="Copy PD-001">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                </button>
+            <div class="cred-list">
+              <div class="cred-row">
+                <span class="cred-label" id="pIdLabel">المعرّف</span>
+                <div class="cred-right">
+                  <span class="code-pill">PD-001</span>
+                  <button class="copy-btn" type="button" onclick="copyText('PD-001')" data-copy-btn>نسخ</button>
+                </div>
               </div>
-            </div>
-
-            <div class="cred-row">
-              <span class="cred-label" data-i18n="pinLabel">الرمز</span>
-              <div class="cred-value-group">
-                <span class="code-pill" dir="ltr">1234</span>
-                <button type="button" class="copy-btn" data-copy="1234" aria-label="Copy 1234">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                </button>
+              <div class="cred-row">
+                <span class="cred-label" id="pPinLabel">الرمز</span>
+                <div class="cred-right">
+                  <span class="code-pill">1234</span>
+                  <button class="copy-btn" type="button" onclick="copyText('1234')" data-copy-btn>نسخ</button>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Nurse Demo Card -->
+          <!-- Nurse Demo -->
           <div class="demo-card">
             <div class="demo-card-head">
-              <div class="demo-role-title">
-                <span class="demo-role-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
-                </span>
-                <span data-i18n="nurseRole">فضاء الممرض</span>
+              <div class="demo-title-wrap">
+                <div class="demo-avatar">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+                </div>
+                <div>
+                  <h3 id="nurseRole">فضاء الممرض</h3>
+                  <div class="demo-sub" id="nurseSub">إدارة المرضى، الوصفات، وتقارير 14 يوماً</div>
+                </div>
               </div>
-              <span class="demo-pill" data-i18n="nurseBadge">حساب ممرض تجريبي</span>
+              <span class="role-badge" id="nurseBadge">حساب ممرض</span>
             </div>
 
-            <div class="cred-row">
-              <span class="cred-label" data-i18n="idLabel">المعرّف</span>
-              <div class="cred-value-group">
-                <span class="code-pill" dir="ltr">infirmier</span>
-                <button type="button" class="copy-btn" data-copy="infirmier" aria-label="Copy infirmier">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                </button>
+            <div class="cred-list">
+              <div class="cred-row">
+                <span class="cred-label" id="nIdLabel">المعرّف</span>
+                <div class="cred-right">
+                  <span class="code-pill">infirmier</span>
+                  <button class="copy-btn" type="button" onclick="copyText('infirmier')" data-copy-btn>نسخ</button>
+                </div>
               </div>
-            </div>
-
-            <div class="cred-row">
-              <span class="cred-label" data-i18n="pinLabel">الرمز</span>
-              <div class="cred-value-group">
-                <span class="code-pill" dir="ltr">1234</span>
-                <button type="button" class="copy-btn" data-copy="1234" aria-label="Copy 1234">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                </button>
+              <div class="cred-row">
+                <span class="cred-label" id="nPinLabel">الرمز</span>
+                <div class="cred-right">
+                  <span class="code-pill">1234</span>
+                  <button class="copy-btn" type="button" onclick="copyText('1234')" data-copy-btn>نسخ</button>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="demo-info-bar">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          <span data-i18n-html="demoHint">
-            من فضاء الممرض يمكنك إنشاء حساب مريض جديد وتوليد بطاقة تفعيل (رمز <bdi dir="ltr">QR</bdi> أو كود نصي) للدخول إلى مساحته محلياً.
-          </span>
+        <div class="demo-hint-banner">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <p id="demoHint">من فضاء الممرض يمكنك إنشاء حساب مريض جديد وتوليد بطاقة تفعيل (رمز <bdi dir="ltr">QR</bdi> أو كود نصي) للدخول إلى مساحته محلياً.</p>
         </div>
       </div>
     </section>
 
-    <!-- ========================================================================
-         KEY FEATURES SECTION (#features)
-         ======================================================================== -->
-    <section class="section" id="features">
+    <!-- Features Section -->
+    <section class="block" id="features">
       <div class="container">
-        <div class="section-header">
-          <h2 class="section-title" data-i18n="featuresTitle">مميزات التطبيق</h2>
+        <div class="section-head">
+          <span class="section-tag" id="featTag">المميزات الأساسية</span>
+          <h2 id="featTitle">مصمّم لتسهيل المتابعة اليومية بأمان</h2>
+          <p id="featDesc">كل ما يحتاجه المريض والفريق التمريضي في واجهة بسيطة وواضحة.</p>
         </div>
 
         <div class="features-grid">
-          <article class="feature-card">
+          <div class="feature-card">
             <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
             </div>
-            <h3 class="feature-title" data-i18n="feat1Title">متابعة دقيقة للدورات والسوائل</h3>
-            <p class="feature-text" data-i18n="feat1Desc">تسجيل التبادلات اليومية ومراقبة توازن السوائل بسهولة.</p>
-          </article>
+            <h3 id="fc1Title">متابعة الدورات والسوائل (UF)</h3>
+            <p id="fc1Desc">حساب تلقائي للسائل المستخرج، ومقارنة المؤشرات اليومية مع تنبيهات سريرية فورية.</p>
+          </div>
 
-          <article class="feature-card">
+          <div class="feature-card">
             <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             </div>
-            <h3 class="feature-title" data-i18n="feat2Title">فضاء مزدوج للمريض والممرض</h3>
-            <p class="feature-text" data-i18n="feat2Desc">عزل كامل لبيانات كل مريض مع أدوات متابعة مخصصة للممرض.</p>
-          </article>
+            <h3 id="fc2Title">تقارير PDF ورسوم بيانية</h3>
+            <p id="fc2Desc">توليد ملخص طبي لآخر 14 يوماً في صفحة واحدة مع منحنى UF جاهز للمشاركة مع الطبيب.</p>
+          </div>
 
-          <article class="feature-card">
+          <div class="feature-card">
             <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             </div>
-            <h3 class="feature-title" data-i18n-html="feat3Title">تفعيل سريع برمز <bdi dir="ltr">QR</bdi></h3>
-            <p class="feature-text" data-i18n="feat3Desc">إنشاء ملف مريض جديد وتوليد بطاقة تفعيل فورية محلياً دون خادم خارجي.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <h3 class="feature-title" data-i18n="feat4Title">خصوصية تامة دون إنترنت</h3>
-            <p class="feature-text" data-i18n="feat4Desc">يعمل التطبيق بالكامل محلياً وتبقى جميع البيانات الطبية على جهازك فقط.</p>
-          </article>
+            <h3 id="fc3Title">خصوصية محلية وتعدد مرضى</h3>
+            <p id="fc3Desc">عزل كامل لبيانات كل مريض مع حماية برمز سري دون إرسال أي بيانات طبية لخوادم خارجية.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ========================================================================
-         INSTALLATION GUIDE SECTION (#install)
-         ======================================================================== -->
-    <section class="section install-section" id="install">
+    <!-- Installation Steps -->
+    <section class="block" id="install">
       <div class="container">
-        <div class="section-header">
-          <h2 class="section-title" data-i18n="installTitle">طريقة التثبيت على أندرويد</h2>
+        <div class="section-head">
+          <span class="section-tag" id="stepsTag">دليل سريع</span>
+          <h2 id="stepsTitle">طريقة التثبيت على أندرويد</h2>
+          <p id="stepsSub">ثلاث خطوات بسيطة لتشغيل التطبيق على هاتفك خلال أقل من دقيقة.</p>
         </div>
 
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-badge">1</div>
-            <p class="step-text" data-i18n-html="step1">
-              اضغط على زر التحميل بالأعلى وانتظر اكتمال تنزيل ملف <strong><bdi dir="ltr">PD_Care_v1.4.0.apk</bdi></strong>.
-            </p>
+        <div class="install-shell">
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <h3 id="s1Title">تنزيل ملف APK</h3>
+              <p id="s1">اضغط على زر التحميل بالأعلى وانتظر اكتمال تنزيل ملف <strong><bdi dir="ltr">PD_Care_v1.4.0.apk</bdi></strong>.</p>
+            </div>
+
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <h3 id="s2Title">السماح بالتثبيت</h3>
+              <p id="s2">افتح الملف بعد التحميل، وإذا طلب الهاتف السماح بالتثبيت من المتصفح فاختر <strong>السماح</strong>.</p>
+            </div>
+
+            <div class="step-card">
+              <div class="step-num">3</div>
+              <h3 id="s3Title">تأكيد التثبيت</h3>
+              <p id="s3">اضغط على <strong>تثبيت (<bdi dir="ltr">Install</bdi>)</strong>. عند ظهور تنبيه الأمان الخاص بالتطبيقات خارج المتجر، اختر <strong>التثبيت على أي حال (<bdi dir="ltr">Install anyway</bdi>)</strong>.</p>
+            </div>
           </div>
 
-          <div class="step-card">
-            <div class="step-badge">2</div>
-            <p class="step-text" data-i18n-html="step2">
-              افتح الملف بعد التحميل، وإذا طلب الهاتف السماح بالتثبيت من المتصفح فاختر <strong>السماح</strong>.
-            </p>
-          </div>
-
-          <div class="step-card">
-            <div class="step-badge">3</div>
-            <p class="step-text" data-i18n-html="step3">
-              اضغط على <strong>تثبيت (<bdi dir="ltr">Install</bdi>)</strong>. عند ظهور تنبيه الأمان الخاص بالتطبيقات خارج المتجر، اختر <strong>التثبيت على أي حال (<bdi dir="ltr">Install anyway</bdi>)</strong>.
-            </p>
+          <div class="note-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;margin-top:2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div id="note">
+              ملاحظة: يظهر تنبيه الأمان في أندرويد تلقائياً لأن التطبيق مجاني وموزّع مباشرة خارج متجر Google Play. جميع بياناتك تبقى محفوظة محلياً داخل هاتفك فقط.
+            </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="security-callout">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          <p data-i18n="securityNote">
-            ملاحظة: يظهر تنبيه الأمان في أندرويد تلقائياً لأن التطبيق مجاني وموزّع مباشرة خارج متجر Google Play. جميع بياناتك تبقى محفوظة محلياً داخل هاتفك فقط.
-          </p>
+    <!-- Bottom CTA -->
+    <section class="block">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2 id="ctaTitle">جاهز لتجربة PD Care v1.4.0؟</h2>
+            <p id="ctaDesc">حمّل النسخة الأحدث الآن واستفد من متابعة يومية منظّمة، مجانية، وتعمل بالكامل دون إنترنت.</p>
+          </div>
+          <a class="btn-white" href="https://github.com/bkaraly77-blip/PD-care-download/releases/download/v1.4.0/PD_Care_v1.4.0.apk">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span id="ctaBtn">تحميل التطبيق الآن</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ========================================================================
-       FOOTER
-       ======================================================================== -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="brand">
-        <div class="brand-icon" style="width: 38px; height: 38px; border-radius: 11px;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-            <path d="M7 11h2l1.5-3 2 6 1.5-3h3"/>
-          </svg>
-        </div>
-        <span class="brand-name" style="font-size: 1.05rem;">PD Care</span>
-      </div>
-
-      <p class="footer-meta" data-i18n-html="footerMeta">
-        <bdi dir="ltr">PD Care v1.4.0</bdi> — ثنائي اللغة (العربية / الفرنسية)
-      </p>
-
-      <a class="nav-cta" href="https://github.com/bkaraly77-blip/PD-care-download/releases/download/v1.4.0/PD_Care_v1.4.0.apk">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <polyline points="7 10 12 15 17 10"/>
-          <line x1="12" y1="15" x2="12" y2="3"/>
-        </svg>
-        <span data-i18n="footerDownload">تحميل APK</span>
-      </a>
-    </div>
+  <footer>
+    <div class="container" id="footer">PD Care v1.4.0 — ثنائي اللغة (العربية / الفرنسية)</div>
   </footer>
 
-  <!-- Toast Notification for Copy Feedback -->
-  <div class="toast" id="toast" role="status" aria-live="polite">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-    <span id="toastText">تم النسخ</span>
-  </div>
+  <div class="toast" id="toast">تم النسخ</div>
 
-  <!-- ========================================================================
-       VANILLA JS: Bilingual i18n, Clipboard Copy, Navbar Scroll Effect
-       ======================================================================== -->
   <script>
-    (function () {
-      'use strict';
-
-      let currentLang = 'ar';
-      let toastTimer = null;
-
-      const translations = {
-        ar: {
-          dir: 'rtl',
-          langLabel: 'Français',
-          pageTitle: 'PD Care — تحميل التطبيق | Télécharger',
-          brandSub: 'رفيقك اليومي',
-          navHome: 'الرئيسية',
-          navFeatures: 'المميزات',
-          navDemo: 'الحسابات التجريبية',
-          navInstall: 'طريقة التثبيت',
-          navDownload: 'تحميل التطبيق',
-          versionPill: '✨ الإصدار <bdi dir="ltr">v1.4.0</bdi> • متوفر الآن للأندرويد',
-          heroTitle: '<span class="accent"><bdi dir="ltr">PD Care</bdi></span> — رفيقك اليومي لمتابعة الغسيل البريتوني',
-          heroSubtitle: 'تطبيق مجاني وعملي لمساعدة مرضى الفشل الكلوي والممرضين في متابعة دورات الغسيل البريتوني، كميات السوائل، والمؤشرات الحيوية يومياً بكل سهولة وأمان.',
-          hl1: 'مجاني 100%',
-          hl2: 'يعمل دون إنترنت',
-          hl3: 'بياناتك آمنة على هاتفك',
-          hl4: 'فضاء المريض والممرض',
-          ctaMain: 'تحميل التطبيق للأندرويد',
-          ctaSecondary: 'أو تصفح الحسابات التجريبية ↓',
-          trust1: 'آمن بالكامل',
-          trust2: 'خفيف وسريع',
-          trust3: 'ثنائي اللغة (العربية / الفرنسية)',
-          floatSaved: 'تم تسجيل الدورة بنجاح',
-          mockPatientTitle: 'لوحة تحكم المريض',
-          mockCurrentCycle: 'الدورة الحالية',
-          mockVolumeVal: '1200 مل',
-          mockStatusTitle: 'غسيل بريتوني مستقر',
-          mockStatusSub: 'التبادل اليومي ضمن المعدل الطبيعي',
-          mockUfLabel: 'السائل المستخرج',
-          mockUfVal: '+1550 مل',
-          mockTabHome: 'الرئيسية',
-          mockTabCycles: 'الدورات',
-          mockTabProfile: 'ملفي',
-          mockNurseTitle: 'فضاء الممرض',
-          mockNurseSub: 'متابعة المرضى والملفات',
-          mockPatientActive: 'نشط • 4 دورات',
-          mockStable: 'مستقر',
-          mockTrendTitle: 'المستوى اليومي',
-          mockActionQr: 'بطاقة QR',
-          mockActionNew: '+ مريض جديد',
-          floatFluid: 'مستوى السوائل',
-          demoTitle: 'حسابات تجريبية جاهزة للمعاينة',
-          demoDesc: 'يمكنك الدخول مباشرةً لاستكشاف التطبيق أو استخدام زر «بيانات تجريبية» داخل شاشة الدخول:',
-          patientRole: 'فضاء المريض',
-          patientBadge: 'حساب مريض تجريبي',
-          nurseRole: 'فضاء الممرض',
-          nurseBadge: 'حساب ممرض تجريبي',
-          idLabel: 'المعرّف',
-          pinLabel: 'الرمز',
-          demoHint: 'من فضاء الممرض يمكنك إنشاء حساب مريض جديد وتوليد بطاقة تفعيل (رمز <bdi dir="ltr">QR</bdi> أو كود نصي) للدخول إلى مساحته محلياً.',
-          featuresTitle: 'مميزات التطبيق',
-          feat1Title: 'متابعة دقيقة للدورات والسوائل',
-          feat1Desc: 'تسجيل التبادلات اليومية ومراقبة توازن السوائل بسهولة.',
-          feat2Title: 'فضاء مزدوج للمريض والممرض',
-          feat2Desc: 'عزل كامل لبيانات كل مريض مع أدوات متابعة مخصصة للممرض.',
-          feat3Title: 'تفعيل سريع برمز <bdi dir="ltr">QR</bdi>',
-          feat3Desc: 'إنشاء ملف مريض جديد وتوليد بطاقة تفعيل فورية محلياً دون خادم خارجي.',
-          feat4Title: 'خصوصية تامة دون إنترنت',
-          feat4Desc: 'يعمل التطبيق بالكامل محلياً وتبقى جميع البيانات الطبية على جهازك فقط.',
-          installTitle: 'طريقة التثبيت على أندرويد',
-          step1: 'اضغط على زر التحميل بالأعلى وانتظر اكتمال تنزيل ملف <strong><bdi dir="ltr">PD_Care_v1.4.0.apk</bdi></strong>.',
-          step2: 'افتح الملف بعد التحميل، وإذا طلب الهاتف السماح بالتثبيت من المتصفح فاختر <strong>السماح</strong>.',
-          step3: 'اضغط على <strong>تثبيت (<bdi dir="ltr">Install</bdi>)</strong>. عند ظهور تنبيه الأمان الخاص بالتطبيقات خارج المتجر، اختر <strong>التثبيت على أي حال (<bdi dir="ltr">Install anyway</bdi>)</strong>.',
-          securityNote: 'ملاحظة: يظهر تنبيه الأمان في أندرويد تلقائياً لأن التطبيق مجاني وموزّع مباشرة خارج متجر Google Play. جميع بياناتك تبقى محفوظة محلياً داخل هاتفك فقط.',
-          footerMeta: '<bdi dir="ltr">PD Care v1.4.0</bdi> — ثنائي اللغة (العربية / الفرنسية)',
-          footerDownload: 'تحميل APK',
-          copiedToast: 'تم النسخ'
-        },
-        fr: {
-          dir: 'ltr',
-          langLabel: 'العربية',
-          pageTitle: 'PD Care — Télécharger l\'application Android',
-          brandSub: 'Compagnon quotidien',
-          navHome: 'Accueil',
-          navFeatures: 'Fonctionnalités',
-          navDemo: 'Comptes démo',
-          navInstall: 'Installation',
-          navDownload: 'Télécharger',
-          versionPill: '✨ Version <bdi dir="ltr">v1.4.0</bdi> • Disponible sur Android',
-          heroTitle: '<span class="accent"><bdi dir="ltr">PD Care</bdi></span> — Votre compagnon quotidien de dialyse péritonéale',
-          heroSubtitle: 'Application gratuite et pratique aidant les patients et infirmiers à suivre les cycles de dialyse péritonéale, le bilan hydrique et les constantes au quotidien en toute sécurité.',
-          hl1: '100% Gratuit',
-          hl2: 'Fonctionne hors ligne',
-          hl3: 'Données locales privées',
-          hl4: 'Espace Patient & Infirmier',
-          ctaMain: 'Télécharger pour Android',
-          ctaSecondary: 'Voir les comptes démo ↓',
-          trust1: '100% Sécurisé',
-          trust2: 'Léger & rapide',
-          trust3: 'Bilingue (Arabe / Français)',
-          floatSaved: 'Cycle enregistré',
-          mockPatientTitle: 'Espace Patient',
-          mockCurrentCycle: 'Cycle actuel',
-          mockVolumeVal: '1200 ml',
-          mockStatusTitle: 'Dialyse stable',
-          mockStatusSub: 'Échange quotidien dans la norme',
-          mockUfLabel: 'Ultrafiltration',
-          mockUfVal: '+1550 ml',
-          mockTabHome: 'Accueil',
-          mockTabCycles: 'Cycles',
-          mockTabProfile: 'Profil',
-          mockNurseTitle: 'Espace Infirmier',
-          mockNurseSub: 'Suivi patients & dossiers',
-          mockPatientActive: 'Actif • 4 cycles',
-          mockStable: 'Stable',
-          mockTrendTitle: 'Tendance UF',
-          mockActionQr: 'Carte QR',
-          mockActionNew: '+ Patient',
-          floatFluid: 'Bilan hydrique',
-          demoTitle: 'Comptes de démonstration',
-          demoDesc: 'Connectez-vous directement pour tester l\'application ou utilisez le bouton « Compte démo » sur l\'écran de connexion :',
-          patientRole: 'Espace Patient',
-          patientBadge: 'Démo Patient',
-          nurseRole: 'Espace Infirmier',
-          nurseBadge: 'Démo Infirmier',
-          idLabel: 'Identifiant',
-          pinLabel: 'Code PIN',
-          demoHint: 'Depuis l\'espace infirmier, vous pouvez créer un nouveau patient et générer une carte d\'activation (code <bdi dir="ltr">QR</bdi> ou code texte) en local.',
-          featuresTitle: 'Fonctionnalités clés',
-          feat1Title: 'Suivi précis des cycles & UF',
-          feat1Desc: 'Enregistrez facilement vos échanges quotidiens et surveillez votre bilan hydrique.',
-          feat2Title: 'Double espace Patient & Infirmier',
-          feat2Desc: 'Isolation complète des données de chaque patient avec des outils dédiés à l\'infirmier.',
-          feat3Title: 'Activation rapide par <bdi dir="ltr">QR</bdi> Code',
-          feat3Desc: 'Créez un dossier patient et générez une carte d\'activation locale sans serveur externe.',
-          feat4Title: '100% Hors ligne et confidentiel',
-          feat4Desc: 'L\'application fonctionne entièrement hors ligne et toutes vos données restent sur votre appareil.',
-          installTitle: 'Comment installer sur Android',
-          step1: 'Appuyez sur le bouton de téléchargement ci-dessus et attendez la fin du fichier <strong><bdi dir="ltr">PD_Care_v1.4.0.apk</bdi></strong>.',
-          step2: 'Ouvrez le fichier téléchargé. Si Android demande d\'autoriser cette source, appuyez sur <strong>Autoriser</strong>.',
-          step3: 'Appuyez sur <strong>Installer</strong>. Si un avertissement de sécurité s\'affiche, choisissez <strong>Installer quand même</strong>.',
-          securityNote: 'Remarque : Cet avertissement s\'affiche automatiquement car l\'application est distribuée gratuitement hors Google Play. Toutes vos données restent stockées uniquement sur votre téléphone.',
-          footerMeta: '<bdi dir="ltr">PD Care v1.4.0</bdi> — Bilingue (Arabe / Français)',
-          footerDownload: 'Télécharger APK',
-          copiedToast: 'Copié'
-        }
-      };
-
-      function applyLanguage(lang) {
-        currentLang = lang;
-        const dict = translations[lang];
-
-        document.documentElement.lang = lang;
-        document.documentElement.dir = dict.dir;
-        document.title = dict.pageTitle;
-        document.getElementById('langLabel').textContent = dict.langLabel;
-
-        document.querySelectorAll('[data-i18n]').forEach(function (el) {
-          const key = el.getAttribute('data-i18n');
-          if (dict[key] !== undefined) {
-            el.textContent = dict[key];
-          }
-        });
-
-        document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
-          const key = el.getAttribute('data-i18n-html');
-          if (dict[key] !== undefined) {
-            el.innerHTML = dict[key];
-          }
-        });
+    let lang = 'ar';
+    const content = {
+      ar: {
+        dir: 'rtl',
+        langBtnText: 'Français',
+        brandTag: 'رفيقك اليومي للغسيل البريتوني',
+        navDemo: 'الحسابات التجريبية',
+        navFeatures: 'المميزات',
+        navInstall: 'طريقة التثبيت',
+        navDownload: 'تحميل التطبيق',
+        versionBadge: 'الإصدار v1.4.0 • متوفر الآن للأندرويد',
+        heroTitle: '<span>PD Care</span> — رفيقك اليومي لمتابعة الغسيل البريتوني',
+        heroDesc: 'تطبيق ذكي ومجاني يساعد مرضى الغسيل البريتوني والممرضين على تسجيل الدورات اليومية، متابعة كمية السائل المستخرج (UF)، وتقييم المؤشرات السريرية بأمان تام ودون الحاجة إلى إنترنت.',
+        f1: 'مجاني 100%',
+        f2: 'يعمل دون إنترنت',
+        f3: 'بياناتك تبقى على هاتفك',
+        f4: 'فضاء المريض والممرض',
+        btnText: 'تحميل التطبيق لأندرويد',
+        demoJumpText: 'تصفح الحسابات التجريبية',
+        t1: '✓ آمن ومحلي بالكامل',
+        t2: '✓ عربي / فرنسي',
+        t3: '✓ متوافق مع هواتف Android',
+        floatToast1: 'تم تسجيل الدورة بنجاح',
+        floatToast2: 'خصوصية محلية 100%',
+        mockNurseTitle: 'فضاء الممرض',
+        mockPatientStatus: 'متابعة مستقرة',
+        mockStatusOk: 'مستقر',
+        mockUfChartLabel: 'منحنى السائل المستخرج (14 يوماً)',
+        mockQrLabel: 'بطاقة تفعيل سريعة',
+        mockQrSub: 'QR Code + ملف مشفّر',
+        mockPatientTitle: 'لوحة تحكم المريض',
+        mockCycles: '3 / 4 دورات اليوم',
+        mockFluidLabel: 'حالة التصفية اليومية',
+        mockFluidVal: 'توازن سوائل جيد',
+        mockStockLabel: 'مخزون الأكياس',
+        mockStockVal: '28 كيس • كافٍ لـ 7 أيام',
+        demoTag: 'معاينة فورية',
+        demoTitle: 'حسابات تجريبية جاهزة للمعاينة',
+        demoDesc: 'يمكنك الدخول مباشرةً لاستكشاف التطبيق أو استخدام زر «بيانات تجريبية» داخل شاشة الدخول:',
+        patientRole: 'فضاء المريض',
+        patientSub: 'تسجيل الدورات، السوائل، والنظافة اليومية',
+        patientBadge: 'حساب مريض',
+        nurseRole: 'فضاء الممرض',
+        nurseSub: 'إدارة المرضى، الوصفات، وتقارير 14 يوماً',
+        nurseBadge: 'حساب ممرض',
+        idLabel: 'المعرّف',
+        pinLabel: 'الرمز',
+        copyLabel: 'نسخ',
+        copiedMsg: 'تم النسخ: ',
+        demoHint: 'من فضاء الممرض يمكنك إنشاء حساب مريض جديد وتوليد بطاقة تفعيل (رمز <bdi dir="ltr">QR</bdi> أو كود نصي) للدخول إلى مساحته محلياً.',
+        featTag: 'المميزات الأساسية',
+        featTitle: 'مصمّم لتسهيل المتابعة اليومية بأمان',
+        featDesc: 'كل ما يحتاجه المريض والفريق التمريضي في واجهة بسيطة وواضحة.',
+        fc1Title: 'متابعة الدورات والسوائل (UF)',
+        fc1Desc: 'حساب تلقائي للسائل المستخرج، ومقارنة المؤشرات اليومية مع تنبيهات سريرية فورية.',
+        fc2Title: 'تقارير PDF ورسوم بيانية',
+        fc2Desc: 'توليد ملخص طبي لآخر 14 يوماً في صفحة واحدة مع منحنى UF جاهز للمشاركة مع الطبيب.',
+        fc3Title: 'خصوصية محلية وتعدد مرضى',
+        fc3Desc: 'عزل كامل لبيانات كل مريض مع حماية برمز سري دون إرسال أي بيانات طبية لخوادم خارجية.',
+        stepsTag: 'دليل سريع',
+        stepsTitle: 'طريقة التثبيت على أندرويد',
+        stepsSub: 'ثلاث خطوات بسيطة لتشغيل التطبيق على هاتفك خلال أقل من دقيقة.',
+        s1Title: 'تنزيل ملف APK',
+        s1: 'اضغط على زر التحميل بالأعلى وانتظر اكتمال تنزيل ملف <strong><bdi dir="ltr">PD_Care_v1.4.0.apk</bdi></strong>.',
+        s2Title: 'السماح بالتثبيت',
+        s2: 'افتح الملف بعد التحميل، وإذا طلب الهاتف السماح بالتثبيت من المتصفح فاختر <strong>السماح</strong>.',
+        s3Title: 'تأكيد التثبيت',
+        s3: 'اضغط على <strong>تثبيت (<bdi dir="ltr">Install</bdi>)</strong>. عند ظهور تنبيه الأمان الخاص بالتطبيقات خارج المتجر، اختر <strong>التثبيت على أي حال (<bdi dir="ltr">Install anyway</bdi>)</strong>.',
+        note: 'ملاحظة: يظهر تنبيه الأمان في أندرويد تلقائياً لأن التطبيق مجاني وموزّع مباشرة خارج متجر Google Play. جميع بياناتك تبقى محفوظة محلياً داخل هاتفك فقط.',
+        ctaTitle: 'جاهز لتجربة PD Care v1.4.0؟',
+        ctaDesc: 'حمّل النسخة الأحدث الآن واستفد من متابعة يومية منظّمة، مجانية، وتعمل بالكامل دون إنترنت.',
+        ctaBtn: 'تحميل التطبيق الآن',
+        footer: 'PD Care v1.4.0 — ثنائي اللغة (العربية / الفرنسية)'
+      },
+      fr: {
+        dir: 'ltr',
+        langBtnText: 'العربية',
+        brandTag: 'Suivi de la dialyse péritonéale',
+        navDemo: 'Comptes démo',
+        navFeatures: 'Fonctionnalités',
+        navInstall: 'Installation',
+        navDownload: 'Télécharger',
+        versionBadge: 'Version v1.4.0 • Disponible sur Android',
+        heroTitle: '<span>PD Care</span> — Votre compagnon quotidien de dialyse péritonéale',
+        heroDesc: 'Une application gratuite et hors ligne permettant aux patients et infirmiers de suivre les échanges quotidiens, l\'ultrafiltration (UF) et les signes cliniques en toute confidentialité.',
+        f1: '100% Gratuit',
+        f2: 'Fonctionne hors ligne',
+        f3: 'Données locales privées',
+        f4: 'Espace Patient & Infirmier',
+        btnText: 'Télécharger pour Android',
+        demoJumpText: 'Voir les comptes démo',
+        t1: '✓ Stockage 100% local',
+        t2: '✓ Arabe / Français',
+        t3: '✓ Compatible Android',
+        floatToast1: 'Échange enregistré',
+        floatToast2: 'Confidentialité locale',
+        mockNurseTitle: 'Espace Infirmier',
+        mockPatientStatus: 'Suivi stable',
+        mockStatusOk: 'Stable',
+        mockUfChartLabel: 'Tendance UF (14 jours)',
+        mockQrLabel: 'Activation rapide',
+        mockQrSub: 'QR Code + accès sécurisé',
+        mockPatientTitle: 'Tableau Patient',
+        mockCycles: '3 / 4 échanges aujourd\'hui',
+        mockFluidLabel: 'Bilan hydrique',
+        mockFluidVal: 'Ultrafiltration optimale',
+        mockStockLabel: 'Stock de poches',
+        mockStockVal: '28 poches • 7 jours restants',
+        demoTag: 'Essai immédiat',
+        demoTitle: 'Comptes de démonstration',
+        demoDesc: 'Connectez-vous directement pour tester l\'application ou utilisez le bouton « Compte démo » sur l\'écran de connexion :',
+        patientRole: 'Espace Patient',
+        patientSub: 'Saisie des échanges, UF et suivi d\'hygiène',
+        patientBadge: 'Démo Patient',
+        nurseRole: 'Espace Infirmier',
+        nurseSub: 'Gestion patients, prescriptions et rapports 14j',
+        nurseBadge: 'Démo Infirmier',
+        idLabel: 'Identifiant',
+        pinLabel: 'Code PIN',
+        copyLabel: 'Copier',
+        copiedMsg: 'Copié : ',
+        demoHint: 'Depuis l\'espace infirmier, vous pouvez créer un nouveau patient et générer une carte d\'activation (QR code ou code texte) en local.',
+        featTag: 'Fonctionnalités clés',
+        featTitle: 'Conçu pour un suivi simple et fiable',
+        featDesc: 'Tout ce dont le patient et l\'équipe infirmière ont besoin dans une interface claire.',
+        fc1Title: 'Suivi des échanges & UF',
+        fc1Desc: 'Calcul automatique de l\'ultrafiltration quotidienne avec alertes cliniques intégrées.',
+        fc2Title: 'Rapports PDF & graphiques',
+        fc2Desc: 'Génération d\'une synthèse clinique sur 14 jours avec courbe UF prête à partager.',
+        fc3Title: 'Multi-patients & hors ligne',
+        fc3Desc: 'Isolation complète des dossiers patients avec protection par code PIN, sans serveur externe.',
+        stepsTag: 'Guide rapide',
+        stepsTitle: 'Comment installer sur Android',
+        stepsSub: 'Trois étapes simples pour démarrer en moins d\'une minute.',
+        s1Title: 'Télécharger l\'APK',
+        s1: 'Appuyez sur le bouton de téléchargement ci-dessus et attendez la fin du fichier <strong>PD_Care_v1.4.0.apk</strong>.',
+        s2Title: 'Autoriser l\'installation',
+        s2: 'Ouvrez le fichier téléchargé. Si Android demande d\'autoriser cette source, appuyez sur <strong>Autoriser</strong>.',
+        s3Title: 'Confirmer l\'installation',
+        s3: 'Appuyez sur <strong>Installer</strong>. Si un avertissement de sécurité s\'affiche, choisissez <strong>Installer quand même</strong>.',
+        note: 'Remarque : Cet avertissement s\'affiche automatiquement car l\'application est distribuée gratuitement hors Google Play. Toutes vos données restent stockées uniquement sur votre téléphone.',
+        ctaTitle: 'Prêt à essayer PD Care v1.4.0 ?',
+        ctaDesc: 'Téléchargez la dernière version dès maintenant pour un suivi organisé, gratuit et 100% hors ligne.',
+        ctaBtn: 'Télécharger maintenant',
+        footer: 'PD Care v1.4.0 — Bilingue (Arabe / Français)'
       }
+    };
 
-      // Toggle language button
-      document.getElementById('langToggle').addEventListener('click', function () {
-        applyLanguage(currentLang === 'ar' ? 'fr' : 'ar');
+    function toggleLang() {
+      lang = lang === 'ar' ? 'fr' : 'ar';
+      const c = content[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = c.dir;
+
+      const textIds = [
+        'langBtnText', 'brandTag', 'navDemo', 'navFeatures', 'navInstall', 'navDownload',
+        'versionBadge', 'heroDesc', 'f1', 'f2', 'f3', 'f4', 'btnText', 'demoJumpText',
+        't1', 't2', 't3', 'floatToast1', 'floatToast2', 'mockNurseTitle', 'mockPatientStatus',
+        'mockStatusOk', 'mockUfChartLabel', 'mockQrLabel', 'mockQrSub', 'mockPatientTitle',
+        'mockCycles', 'mockFluidLabel', 'mockFluidVal', 'mockStockLabel', 'mockStockVal',
+        'demoTag', 'demoTitle', 'demoDesc', 'patientRole', 'patientSub', 'patientBadge',
+        'nurseRole', 'nurseSub', 'nurseBadge', 'featTag', 'featTitle', 'featDesc',
+        'fc1Title', 'fc1Desc', 'fc2Title', 'fc2Desc', 'fc3Title', 'fc3Desc',
+        'stepsTag', 'stepsTitle', 'stepsSub', 's1Title', 's2Title', 's3Title',
+        'note', 'ctaTitle', 'ctaDesc', 'ctaBtn', 'footer'
+      ];
+
+      textIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = c[id];
       });
 
-      // Clipboard Copy with execCommand fallback for universal compatibility
-      function copyText(text) {
-        const tempInput = document.createElement('textarea');
-        tempInput.value = text;
-        tempInput.setAttribute('readonly', '');
-        tempInput.style.position = 'fixed';
-        tempInput.style.opacity = '0';
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        try {
-          document.execCommand('copy');
-        } catch (err) {
-          // Silent fallback
-        }
-        document.body.removeChild(tempInput);
-      }
+      document.getElementById('heroTitle').innerHTML = c.heroTitle;
+      document.getElementById('pIdLabel').textContent = c.idLabel;
+      document.getElementById('nIdLabel').textContent = c.idLabel;
+      document.getElementById('pPinLabel').textContent = c.pinLabel;
+      document.getElementById('nPinLabel').textContent = c.pinLabel;
+      document.getElementById('demoHint').innerHTML = c.demoHint;
+      document.getElementById('s1').innerHTML = c.s1;
+      document.getElementById('s2').innerHTML = c.s2;
+      document.getElementById('s3').innerHTML = c.s3;
 
-      function showToast(value) {
+      document.querySelectorAll('[data-copy-btn]').forEach(btn => {
+        btn.textContent = c.copyLabel;
+      });
+    }
+
+    let toastTimer;
+    function copyText(value) {
+      const showToast = () => {
         const toast = document.getElementById('toast');
-        const toastText = document.getElementById('toastText');
-        toastText.textContent = translations[currentLang].copiedToast + ': ' + value;
+        toast.textContent = content[lang].copiedMsg + value;
         toast.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toast.classList.remove('show');
-        }, 2000);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(showToast).catch(() => fallbackCopy(value, showToast));
+      } else {
+        fallbackCopy(value, showToast);
       }
+    }
 
-      const copyIconSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-      const checkIconSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
-
-      document.querySelectorAll('.copy-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const val = btn.getAttribute('data-copy');
-          copyText(val);
-          btn.classList.add('copied');
-          btn.innerHTML = checkIconSvg;
-          showToast(val);
-
-          setTimeout(function () {
-            btn.classList.remove('copied');
-            btn.innerHTML = copyIconSvg;
-          }, 1600);
-        });
-      });
-
-      // Subtle navbar shadow on scroll
-      const navbar = document.getElementById('navbar');
-      window.addEventListener('scroll', function () {
-        if (window.scrollY > 12) {
-          navbar.classList.add('scrolled');
-        } else {
-          navbar.classList.remove('scrolled');
-        }
-      }, { passive: true });
-    })();
+    function fallbackCopy(value, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = value;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      cb();
+    }
   </script>
 </body>
 </html>
