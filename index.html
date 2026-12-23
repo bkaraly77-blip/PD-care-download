@@ -95,7 +95,7 @@
       font-size: 12.5px;
       font-weight: 500;
     }
-    .steps-card {
+    .section-card {
       background: #ffffff;
       border-radius: 18px;
       padding: 22px 20px;
@@ -103,7 +103,57 @@
       border: 1px solid #e2e8f0;
       text-align: start;
     }
-    .steps-card h2 { font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 14px; }
+    .section-card h2 { font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 12px; }
+    .demo-desc {
+      font-size: 13.5px;
+      color: #475569;
+      margin-bottom: 12px;
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 400px) {
+      .demo-grid { grid-template-columns: 1fr; }
+    }
+    .demo-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .demo-role {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f766e;
+      margin-bottom: 6px;
+    }
+    .demo-row {
+      font-size: 13px;
+      color: #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .code-pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0f172a;
+      direction: ltr;
+    }
+    .demo-hint {
+      font-size: 12.5px;
+      color: #475569;
+      margin-top: 10px;
+    }
     .step {
       display: flex;
       gap: 12px;
@@ -150,9 +200,9 @@
       <div class="logo">PD</div>
       <h1>PD Care</h1>
       <p class="subtitle" id="subtitle">رفيقك اليومي لمتابعة الغسيل البريتوني على أندرويد</p>
-      <div class="meta">Android • v1.3.0 • 5.9 MB</div>
+      <div class="meta">Android • v1.4.0</div>
 
-      <a class="download-btn" href="https://github.com/bkaraly77-blip/PD-care-download/releases/download/v1.3.0/PD_Care_v1.3.0.apk">
+      <a class="download-btn" href="https://github.com/bkaraly77-blip/PD-care-download/releases/download/v1.4.0/PD_Care_v1.4.0.apk">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span id="btnText">تحميل التطبيق لأندرويد</span>
       </a>
@@ -161,14 +211,45 @@
         <span class="chip" id="f1">مجاني</span>
         <span class="chip" id="f2">يعمل دون إنترنت</span>
         <span class="chip" id="f3">بياناتك تبقى على هاتفك</span>
+        <span class="chip" id="f4">فضاء المريض والممرض</span>
       </div>
     </div>
 
-    <div class="steps-card">
+    <div class="section-card">
+      <h2 id="demoTitle">حسابات تجريبية جاهزة للمعاينة</h2>
+      <p class="demo-desc" id="demoDesc">يمكنك الدخول مباشرةً لاستكشاف التطبيق أو استخدام زر «بيانات تجريبية» داخل شاشة الدخول:</p>
+      <div class="demo-grid">
+        <div class="demo-box">
+          <div class="demo-role" id="patientRole">فضاء المريض</div>
+          <div class="demo-row">
+            <span id="pIdLabel">المعرّف</span>
+            <span class="code-pill">PD-001</span>
+          </div>
+          <div class="demo-row">
+            <span id="pPinLabel">الرمز</span>
+            <span class="code-pill">1234</span>
+          </div>
+        </div>
+        <div class="demo-box">
+          <div class="demo-role" id="nurseRole">فضاء الممرض</div>
+          <div class="demo-row">
+            <span id="nIdLabel">المعرّف</span>
+            <span class="code-pill">infirmier</span>
+          </div>
+          <div class="demo-row">
+            <span id="nPinLabel">الرمز</span>
+            <span class="code-pill">1234</span>
+          </div>
+        </div>
+      </div>
+      <p class="demo-hint" id="demoHint">من فضاء الممرض يمكنك إنشاء حساب مريض جديد وتوليد بطاقة تفعيل (رمز <bdi dir="ltr">QR</bdi> أو كود نصي) للدخول إلى مساحته محلياً.</p>
+    </div>
+
+    <div class="section-card">
       <h2 id="stepsTitle">طريقة التثبيت</h2>
       <div class="step">
         <div class="step-num">1</div>
-        <div id="s1">اضغط على زر التحميل بالأعلى وانتظر اكتمال تنزيل ملف <strong><bdi dir="ltr">PD_Care_v1.3.0.apk</bdi></strong>.</div>
+        <div id="s1">اضغط على زر التحميل بالأعلى وانتظر اكتمال تنزيل ملف <strong><bdi dir="ltr">PD_Care_v1.4.0.apk</bdi></strong>.</div>
       </div>
       <div class="step">
         <div class="step-num">2</div>
@@ -183,7 +264,7 @@
       </div>
     </div>
 
-    <div class="footer" id="footer">PD Care — ثنائي اللغة (العربية / الفرنسية)</div>
+    <div class="footer" id="footer">PD Care v1.4.0 — ثنائي اللغة (العربية / الفرنسية)</div>
   </div>
 
   <script>
@@ -197,12 +278,20 @@
         f1: 'مجاني',
         f2: 'يعمل دون إنترنت',
         f3: 'بياناتك تبقى على هاتفك',
+        f4: 'فضاء المريض والممرض',
+        demoTitle: 'حسابات تجريبية جاهزة للمعاينة',
+        demoDesc: 'يمكنك الدخول مباشرةً لاستكشاف التطبيق أو استخدام زر «بيانات تجريبية» داخل شاشة الدخول:',
+        patientRole: 'فضاء المريض',
+        nurseRole: 'فضاء الممرض',
+        idLabel: 'المعرّف',
+        pinLabel: 'الرمز',
+        demoHint: 'من فضاء الممرض يمكنك إنشاء حساب مريض جديد وتوليد بطاقة تفعيل (رمز <bdi dir="ltr">QR</bdi> أو كود نصي) للدخول إلى مساحته محلياً.',
         stepsTitle: 'طريقة التثبيت',
-        s1: 'اضغط على زر التحميل بالأعلى وانتظر اكتمال تنزيل ملف <strong><bdi dir="ltr">PD_Care_v1.3.0.apk</bdi></strong>.',
+        s1: 'اضغط على زر التحميل بالأعلى وانتظر اكتمال تنزيل ملف <strong><bdi dir="ltr">PD_Care_v1.4.0.apk</bdi></strong>.',
         s2: 'افتح الملف بعد التحميل، وإذا طلب الهاتف السماح بالتثبيت من المتصفح فاختر <strong>السماح</strong>.',
         s3: 'اضغط على <strong>تثبيت (<bdi dir="ltr">Install</bdi>)</strong>. عند ظهور تنبيه الأمان الخاص بالتطبيقات خارج المتجر، اختر <strong>التثبيت على أي حال (<bdi dir="ltr">Install anyway</bdi>)</strong>.',
         note: 'ملاحظة: يظهر تنبيه الأمان في أندرويد تلقائياً لأن التطبيق مجاني وموزّع مباشرة خارج متجر Google Play. جميع بياناتك تبقى محفوظة محلياً داخل هاتفك فقط.',
-        footer: 'PD Care — ثنائي اللغة (العربية / الفرنسية)'
+        footer: 'PD Care v1.4.0 — ثنائي اللغة (العربية / الفرنسية)'
       },
       fr: {
         dir: 'ltr',
@@ -212,12 +301,20 @@
         f1: 'Gratuit',
         f2: 'Hors ligne',
         f3: 'Données locales privées',
+        f4: 'Espace Patient & Infirmier',
+        demoTitle: 'Comptes de démonstration',
+        demoDesc: 'Connectez-vous directement pour tester l\'application ou utilisez le bouton « Compte démo » :',
+        patientRole: 'Espace Patient',
+        nurseRole: 'Espace Infirmier',
+        idLabel: 'Identifiant',
+        pinLabel: 'Code PIN',
+        demoHint: 'Depuis l\'espace infirmier, vous pouvez créer un nouveau patient et générer une carte d\'activation (QR code ou code texte) en local.',
         stepsTitle: 'Comment installer',
-        s1: 'Appuyez sur le bouton de téléchargement ci-dessus et attendez la fin du fichier <strong>PD_Care_v1.3.0.apk</strong>.',
+        s1: 'Appuyez sur le bouton de téléchargement ci-dessus et attendez la fin du fichier <strong>PD_Care_v1.4.0.apk</strong>.',
         s2: 'Ouvrez le fichier téléchargé. Si Android demande d\'autoriser cette source, appuyez sur <strong>Autoriser</strong>.',
         s3: 'Appuyez sur <strong>Installer</strong>. Si un avertissement de sécurité s\'affiche, choisissez <strong>Installer quand même</strong>.',
         note: 'Remarque : Cet avertissement s\'affiche automatiquement car l\'application est distribuée gratuitement hors Google Play. Toutes vos données restent stockées uniquement sur votre téléphone.',
-        footer: 'PD Care — Bilingue (Arabe / Français)'
+        footer: 'PD Care v1.4.0 — Bilingue (Arabe / Français)'
       }
     };
 
@@ -232,6 +329,16 @@
       document.getElementById('f1').textContent = c.f1;
       document.getElementById('f2').textContent = c.f2;
       document.getElementById('f3').textContent = c.f3;
+      document.getElementById('f4').textContent = c.f4;
+      document.getElementById('demoTitle').textContent = c.demoTitle;
+      document.getElementById('demoDesc').textContent = c.demoDesc;
+      document.getElementById('patientRole').textContent = c.patientRole;
+      document.getElementById('nurseRole').textContent = c.nurseRole;
+      document.getElementById('pIdLabel').textContent = c.idLabel;
+      document.getElementById('nIdLabel').textContent = c.idLabel;
+      document.getElementById('pPinLabel').textContent = c.pinLabel;
+      document.getElementById('nPinLabel').textContent = c.pinLabel;
+      document.getElementById('demoHint').innerHTML = c.demoHint;
       document.getElementById('stepsTitle').textContent = c.stepsTitle;
       document.getElementById('s1').innerHTML = c.s1;
       document.getElementById('s2').innerHTML = c.s2;
