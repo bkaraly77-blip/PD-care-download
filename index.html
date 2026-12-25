@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PD Care — تحميل التطبيق | Télécharger</title>
   <meta name="description" content="PD Care v1.4.1 — رفيقك اليومي لمتابعة الديال البريتوني على أندرويد مجاناً ودون إنترنت.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317385c'/%3E%3Cpath d='M32 9 C32 9 14 29 14 41.5 C14 51.2 22.1 58 32 58 C41.9 58 50 51.2 50 41.5 C50 29 32 9 32 9 Z' fill='%23ffffff'/%3E%3Cpath d='M32 16.5 C32 16.5 19.5 31.8 19.5 41.2 C19.5 48.1 25.1 52.8 32 52.8 C38.9 52.8 44.5 48.1 44.5 41.2 C44.5 31.8 32 16.5 32 16.5 Z' fill='%2338bdf8'/%3E%3Crect x='29' y='33.5' width='6' height='15' rx='1.2' fill='%23ffffff'/%3E%3Crect x='24.5' y='38' width='15' height='6' rx='1.2' fill='%23ffffff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -54,24 +55,20 @@
       overflow-x: hidden;
     }
 
-    html[lang="fr"] body {
-      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
-    }
-
     a {
-      color: inherit;
       text-decoration: none;
+      color: inherit;
     }
 
     .container {
       width: 100%;
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* ===== Navbar ===== */
-    .navbar {
+    /* ===== Header ===== */
+    header {
       position: sticky;
       top: 0;
       z-index: 50;
@@ -85,34 +82,37 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
       height: 74px;
+      gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
 
     .brand-icon {
       width: 44px;
       height: 44px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--navy-deep), var(--navy) 55%, var(--primary));
-      color: #ffffff;
+      border-radius: 13px;
+      background: #17385c;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 17px;
-      letter-spacing: -0.5px;
-      box-shadow: 0 8px 18px rgba(15, 41, 66, 0.25);
+      box-shadow: 0 8px 18px rgba(15, 41, 66, 0.24);
       flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
     }
 
     .brand-text strong {
-      display: block;
       font-size: 17px;
       font-weight: 800;
       line-height: 1.2;
@@ -120,24 +120,20 @@
     }
 
     .brand-text span {
-      display: block;
       font-size: 12px;
       color: var(--text-light);
-      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
       gap: 24px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 600;
       color: var(--text-muted);
-      transition: color 0.2s ease;
     }
 
     .nav-links a:hover {
@@ -148,6 +144,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .lang-btn {
@@ -160,8 +157,8 @@
       padding: 8px 14px;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -193,7 +190,7 @@
 
     /* ===== Hero ===== */
     .hero {
-      padding: 56px 0 72px;
+      padding: 54px 0 36px;
     }
 
     .hero-grid {
@@ -243,24 +240,76 @@
       font-size: 16px;
       color: var(--text-muted);
       max-width: 560px;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
+    }
+
+    /* ===== Academic Credit Card ===== */
+    .prof-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--primary-border);
+      border-radius: 15px;
+      padding: 10px 16px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(15, 41, 66, 0.06);
+      text-align: start;
+      max-width: 100%;
+    }
+
+    .prof-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary-soft), #e0f2fe);
+      border: 1px solid var(--primary-border);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .prof-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.35;
+    }
+
+    .prof-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .prof-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .prof-role {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
     }
 
     .hero-checks {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px 18px;
-      max-width: 520px;
-      margin-bottom: 28px;
+      max-width: 490px;
+      margin-bottom: 26px;
     }
 
     .check-item {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       font-size: 14px;
       font-weight: 600;
-      color: #1e293b;
+      color: var(--navy);
     }
 
     .check-icon {
@@ -277,9 +326,9 @@
 
     .hero-actions {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
       margin-bottom: 18px;
     }
 
@@ -308,8 +357,8 @@
     }
 
     .btn-primary-text strong {
-      font-size: 16.5px;
-      font-weight: 700;
+      font-size: 15.5px;
+      font-weight: 800;
     }
 
     .btn-primary-text small {
@@ -324,7 +373,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 14px 20px;
+      padding: 15px 20px;
       border-radius: 14px;
       background: #ffffff;
       border: 1px solid #cbd5e1;
@@ -342,9 +391,10 @@
 
     .trust-row {
       display: flex;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
-      font-size: 12.5px;
+      gap: 14px;
+      font-size: 13px;
       color: var(--text-light);
       font-weight: 500;
     }
@@ -355,7 +405,7 @@
       gap: 6px;
     }
 
-    /* ===== Phone Mockups Showcase (Zero Overlap Layout) ===== */
+    /* ===== Phone Mockups Showcase ===== */
     .mockup-stage {
       position: relative;
       display: flex;
@@ -452,12 +502,12 @@
     }
 
     .screen-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-top: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
     }
 
     .screen-body {
@@ -512,7 +562,6 @@
       border: 1px solid #e2e8f0;
       border-radius: 12px;
       padding: 9px 10px;
-      font-size: 11px;
     }
 
     .mini-card-soft {
@@ -521,8 +570,8 @@
     }
 
     .mini-label {
-      color: var(--text-light);
       font-size: 10px;
+      color: var(--text-light);
       margin-bottom: 2px;
     }
 
@@ -536,19 +585,17 @@
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 12px;
-      padding: 10px;
+      padding: 9px 10px;
     }
 
     .mini-patient-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 11px;
+      border-radius: 12px;
       padding: 8px 10px;
-      font-size: 10.5px;
     }
 
     .status-pill {
@@ -560,7 +607,6 @@
       font-size: 9.5px;
     }
 
-    /* Positioned cleanly outside the phone frames so nothing is covered */
     .float-badge {
       position: absolute;
       background: rgba(255, 255, 255, 0.98);
@@ -609,14 +655,15 @@
     }
 
     /* ===== Sections ===== */
-    section.block {
+    section {
       padding: 48px 0;
+      scroll-margin-top: 84px;
     }
 
     .section-head {
       text-align: center;
-      max-width: 680px;
-      margin: 0 auto 34px;
+      max-width: 650px;
+      margin: 0 auto 32px;
     }
 
     .section-tag {
@@ -639,8 +686,8 @@
     }
 
     .section-head p {
-      font-size: 15px;
       color: var(--text-muted);
+      font-size: 15.5px;
     }
 
     /* ===== Demo Accounts ===== */
@@ -656,20 +703,14 @@
       border-radius: var(--radius-lg);
       padding: 24px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .demo-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
     }
 
     .demo-card-head {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .demo-title-wrap {
@@ -728,17 +769,17 @@
     .cred-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .cred-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      border-radius: 12px;
+      border-radius: var(--radius-sm);
       padding: 10px 14px;
     }
 
@@ -769,7 +810,6 @@
     .copy-btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 4px;
       background: #ffffff;
       border: 1px solid #cbd5e1;
@@ -784,9 +824,8 @@
     }
 
     .copy-btn:hover {
-      background: var(--primary);
+      background: var(--primary-soft);
       border-color: var(--primary);
-      color: #ffffff;
     }
 
     .demo-hint-banner {
@@ -812,15 +851,15 @@
     .feature-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 22px;
+      border-radius: var(--radius-lg);
+      padding: 24px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .feature-card:hover {
       transform: translateY(-3px);
-      border-color: var(--primary-border);
+      box-shadow: var(--shadow-md);
     }
 
     .feature-icon {
@@ -832,7 +871,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .feature-card h3 {
@@ -843,16 +882,15 @@
     }
 
     .feature-card p {
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--text-muted);
-      line-height: 1.65;
     }
 
     /* ===== Install Steps ===== */
     .install-shell {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: 26px;
       padding: 32px;
       box-shadow: var(--shadow-sm);
     }
@@ -881,8 +919,8 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 15px;
-      margin-bottom: 12px;
+      font-size: 14px;
+      margin-bottom: 14px;
     }
 
     .step-card h3 {
@@ -893,15 +931,15 @@
     }
 
     .step-card p {
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--text-muted);
     }
 
-    .note-box {
+    .install-note {
       background: #fffbeb;
       border: 1px solid #fde68a;
-      color: #92400e;
-      border-radius: 14px;
+      color: #78350f;
+      border-radius: var(--radius-md);
       padding: 15px 18px;
       display: flex;
       align-items: flex-start;
@@ -924,7 +962,7 @@
     }
 
     .cta-box h2 {
-      font-size: clamp(22px, 3vw, 28px);
+      font-size: clamp(22px, 2.8vw, 28px);
       font-weight: 800;
       margin-bottom: 6px;
     }
@@ -956,10 +994,17 @@
 
     /* ===== Footer ===== */
     footer {
-      padding: 32px 0 42px;
       text-align: center;
+      padding: 24px 0 42px;
       color: var(--text-light);
       font-size: 13.5px;
+    }
+
+    .footer-prof {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
     }
 
     /* ===== Toast ===== */
@@ -991,9 +1036,6 @@
       .nav-links {
         display: none;
       }
-      .hero {
-        padding: 36px 0 48px;
-      }
       .hero-grid {
         grid-template-columns: 1fr;
         gap: 38px;
@@ -1004,6 +1046,9 @@
       .hero-desc {
         margin-inline: auto;
       }
+      .prof-card {
+        margin-inline: auto;
+      }
       .hero-checks {
         margin-inline: auto;
         text-align: start;
@@ -1012,25 +1057,46 @@
       .trust-row {
         justify-content: center;
       }
+      .demo-grid,
       .features-grid,
       .steps-grid {
         grid-template-columns: 1fr;
       }
-      .demo-grid {
-        grid-template-columns: 1fr;
+      .cta-box {
+        text-align: center;
+        justify-content: center;
       }
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 640px) {
+      .hero {
+        padding: 28px 0 24px;
+      }
       .nav-cta span {
         display: none;
       }
       .nav-cta {
-        padding: 9px 11px;
+        padding: 10px;
+      }
+      .prof-card {
+        width: 100%;
+        justify-content: flex-start;
       }
       .hero-checks {
-        grid-template-columns: 1fr;
-        max-width: 280px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 100%;
+        gap: 10px 8px;
+      }
+      .check-item {
+        font-size: 13px;
+      }
+      .hero-actions {
+        width: 100%;
+      }
+      .hero-actions .btn-primary,
+      .hero-actions .btn-secondary {
+        width: 100%;
+        justify-content: center;
       }
       .mockup-stage {
         min-height: 430px;
@@ -1049,33 +1115,38 @@
       .install-shell {
         padding: 22px 18px;
       }
-      .cta-box {
-        padding: 28px 20px;
-      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navbar -->
-  <header class="navbar">
+  <!-- ===== Header ===== -->
+  <header>
     <div class="container nav-inner">
-      <a href="#top" class="brand">
-        <div class="brand-icon">PD</div>
+      <a class="brand" href="#">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+            <rect width="64" height="64" rx="13" fill="#17385c"/>
+            <path d="M32 9 C32 9 14 29 14 41.5 C14 51.2 22.1 58 32 58 C41.9 58 50 51.2 50 41.5 C50 29 32 9 32 9 Z" fill="#ffffff"/>
+            <path d="M32 16.5 C32 16.5 19.5 31.8 19.5 41.2 C19.5 48.1 25.1 52.8 32 52.8 C38.9 52.8 44.5 48.1 44.5 41.2 C44.5 31.8 32 16.5 32 16.5 Z" fill="#38bdf8"/>
+            <rect x="29" y="33.5" width="6" height="15" rx="1.2" fill="#ffffff"/>
+            <rect x="24.5" y="38" width="15" height="6" rx="1.2" fill="#ffffff"/>
+          </svg>
+        </div>
         <div class="brand-text">
           <strong>PD Care</strong>
           <span id="brandTag">الديال البريتوني المنزلي</span>
         </div>
       </a>
 
-      <ul class="nav-links">
-        <li><a href="#demo" id="navDemo">الحسابات التجريبية</a></li>
-        <li><a href="#features" id="navFeatures">المميزات</a></li>
-        <li><a href="#install" id="navInstall">طريقة التثبيت</a></li>
-      </ul>
+      <nav class="nav-links">
+        <a href="#demo" id="navDemo">الحسابات التجريبية</a>
+        <a href="#features" id="navFeatures">المميزات</a>
+        <a href="#install" id="navInstall">طريقة التثبيت</a>
+      </nav>
 
       <div class="nav-actions">
-        <button class="lang-btn" id="langBtn" onclick="toggleLang()" type="button">
+        <button class="lang-btn" id="langToggle" type="button">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           <span id="langBtnText">Français</span>
         </button>
@@ -1087,8 +1158,8 @@
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero Section -->
+  <main>
+    <!-- ===== Hero ===== -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-content">
@@ -1103,29 +1174,33 @@
             تطبيق ذكي ومجاني يساعد مرضى الديال البريتوني والممرضين على تسجيل التبديلات اليومية، حساب صافي الترشيح الفائق (UF)، ومتابعة المؤشرات السريرية بأمان تام ودون الحاجة إلى إنترنت.
           </p>
 
+          <!-- Academic Supervision Badge -->
+          <div class="prof-card">
+            <div class="prof-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <div class="prof-text">
+              <span class="prof-label" id="profLabel">إعداد وإشراف بيداغوجي</span>
+              <strong class="prof-name" id="profName">الأستاذة إميمون العونية</strong>
+              <span class="prof-role" id="profRole">أستاذة التعليم شبه الطبي</span>
+            </div>
+          </div>
+
           <div class="hero-checks">
             <div class="check-item">
-              <span class="check-icon">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
+              <span class="check-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
               <span id="f1">مجاني 100%</span>
             </div>
             <div class="check-item">
-              <span class="check-icon">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
+              <span class="check-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
               <span id="f2">يعمل دون إنترنت</span>
             </div>
             <div class="check-item">
-              <span class="check-icon">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
+              <span class="check-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
               <span id="f3">بياناتك تبقى على هاتفك</span>
             </div>
             <div class="check-item">
-              <span class="check-icon">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
+              <span class="check-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
               <span id="f4">فضاء المريض والممرض</span>
             </div>
           </div>
@@ -1139,9 +1214,9 @@
               </span>
             </a>
 
-            <a class="btn-secondary" href="#demo" id="demoJumpBtn">
+            <a class="btn-secondary" href="#demo">
               <span id="demoJumpText">تصفح الحسابات التجريبية</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
             </a>
           </div>
 
@@ -1152,12 +1227,12 @@
           </div>
         </div>
 
-        <!-- Visual Phone Showcase -->
-        <div class="mockup-stage" aria-hidden="true">
+        <!-- Phone Mockups -->
+        <div class="mockup-stage">
           <div class="stage-glow"></div>
           <div class="phones-wrap">
 
-            <!-- Floating Pill Top (outside phone frame) -->
+            <!-- Floating Pill Top -->
             <div class="float-badge float-top">
               <span class="float-icon">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg>
@@ -1246,7 +1321,7 @@
               </div>
             </div>
 
-            <!-- Floating Pill Bottom (outside phone frame) -->
+            <!-- Floating Pill Bottom -->
             <div class="float-badge float-bottom">
               <span class="float-icon">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -1259,8 +1334,8 @@
       </div>
     </section>
 
-    <!-- Demo Accounts Section -->
-    <section class="block" id="demo">
+    <!-- ===== Demo Accounts ===== -->
+    <section id="demo">
       <div class="container">
         <div class="section-head">
           <span class="section-tag" id="demoTag">معاينة فورية</span>
@@ -1343,8 +1418,8 @@
       </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="block" id="features">
+    <!-- ===== Features ===== -->
+    <section id="features">
       <div class="container">
         <div class="section-head">
           <span class="section-tag" id="featTag">المميزات الأساسية</span>
@@ -1380,8 +1455,8 @@
       </div>
     </section>
 
-    <!-- Installation Steps -->
-    <section class="block" id="install">
+    <!-- ===== Installation Guide ===== -->
+    <section id="install">
       <div class="container">
         <div class="section-head">
           <span class="section-tag" id="stepsTag">دليل سريع</span>
@@ -1394,7 +1469,7 @@
             <div class="step-card">
               <div class="step-num">1</div>
               <h3 id="s1Title">تنزيل ملف APK</h3>
-              <p id="s1">اضغط على زر التحميل بالأعلى وانتظر اكتمال تنزيل ملف <strong><bdi dir="ltr">PD_Care_v1.4.1.apk</bdi></strong>.</p>
+              <p id="s1">اضغط على زر التحميل بالأعلى وانتظر اكتمال تنزيل ملف <strong><bdi dir="ltr">PD_Care_v1.4.1.apk</bdi></strong> على هاتفك.</p>
             </div>
 
             <div class="step-card">
@@ -1406,26 +1481,24 @@
             <div class="step-card">
               <div class="step-num">3</div>
               <h3 id="s3Title">تأكيد التثبيت</h3>
-              <p id="s3">اضغط على <strong>تثبيت (<bdi dir="ltr">Install</bdi>)</strong>. عند ظهور تنبيه الأمان الخاص بالتطبيقات خارج المتجر، اختر <strong>التثبيت على أي حال (<bdi dir="ltr">Install anyway</bdi>)</strong>.</p>
+              <p id="s3">اضغط على <strong>تثبيت (<bdi dir="ltr">Install</bdi>)</strong>، وعند ظهور تنبيه الأمان الخاص بالتطبيقات خارج المتجر اختر <strong>التثبيت على أي حال (<bdi dir="ltr">Install anyway</bdi>)</strong> لإكمال التثبيت.</p>
             </div>
           </div>
 
-          <div class="note-box">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;margin-top:2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <div id="note">
-              ملاحظة: يظهر تنبيه الأمان في أندرويد تلقائياً لأن التطبيق مجاني وموزّع مباشرة خارج متجر Google Play. جميع بياناتك تبقى محفوظة محلياً داخل هاتفك فقط.
-            </div>
+          <div class="install-note">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" style="flex-shrink:0;margin-top:2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <p id="note">ملاحظة: يظهر تنبيه الأمان في أندرويد تلقائياً لأن التطبيق مجاني وموزّع مباشرة خارج متجر Google Play. جميع بياناتك تبقى محفوظة محلياً داخل هاتفك فقط.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Bottom CTA -->
-    <section class="block">
+    <!-- ===== Bottom CTA ===== -->
+    <section>
       <div class="container">
         <div class="cta-box">
           <div>
-            <h2 id="ctaTitle">جاهز لتجربة <bdi dir="ltr">PD Care v1.4.1</bdi>؟</h2>
+            <h2 id="ctaTitle">جاهز لتجربة تطبيق <bdi dir="ltr">PD Care v1.4.1</bdi> الآن؟</h2>
             <p id="ctaDesc">حمّل النسخة الأحدث الآن واستفد من متابعة يومية منظّمة، مجانية، وتعمل بالكامل دون إنترنت.</p>
           </div>
           <a class="btn-white" href="https://github.com/bkaraly77-blip/PD-care-download/releases/download/v1.4.1/PD_Care_v1.4.1.apk">
@@ -1438,14 +1511,16 @@
   </main>
 
   <footer>
-    <div class="container" id="footer"><bdi dir="ltr">PD Care v1.4.1</bdi> — ثنائي اللغة (العربية / الفرنسية)</div>
+    <div class="container">
+      <div id="footer"><bdi dir="ltr">PD Care v1.4.1</bdi> — ثنائي اللغة (العربية / الفرنسية)</div>
+      <div class="footer-prof" id="footerProf">الأستاذة إميمون العونية — أستاذة التعليم شبه الطبي</div>
+    </div>
   </footer>
 
   <div class="toast" id="toast">تم النسخ</div>
 
   <script>
-    let lang = 'ar';
-    const content = {
+    const translations = {
       ar: {
         dir: 'rtl',
         langBtnText: 'Français',
@@ -1457,6 +1532,9 @@
         versionBadge: 'الإصدار <bdi dir="ltr">v1.4.1</bdi> • متوفر الآن للأندرويد',
         heroTitle: '<span><bdi dir="ltr">PD Care</bdi></span> — رفيقك اليومي لمتابعة الديال البريتوني',
         heroDesc: 'تطبيق ذكي ومجاني يساعد مرضى الديال البريتوني والممرضين على تسجيل التبديلات اليومية، حساب صافي الترشيح الفائق (UF)، ومتابعة المؤشرات السريرية بأمان تام ودون الحاجة إلى إنترنت.',
+        profLabel: 'إعداد وإشراف بيداغوجي',
+        profName: 'الأستاذة إميمون العونية',
+        profRole: 'أستاذة التعليم شبه الطبي',
         f1: 'مجاني 100%',
         f2: 'يعمل دون إنترنت',
         f3: 'بياناتك تبقى على هاتفك',
@@ -1507,16 +1585,17 @@
         stepsTitle: 'طريقة التثبيت على أندرويد',
         stepsSub: 'ثلاث خطوات بسيطة لتشغيل التطبيق على هاتفك خلال أقل من دقيقة.',
         s1Title: 'تنزيل ملف APK',
-        s1: 'اضغط على زر التحميل بالأعلى وانتظر اكتمال تنزيل ملف <strong><bdi dir="ltr">PD_Care_v1.4.1.apk</bdi></strong>.',
+        s1: 'اضغط على زر التحميل بالأعلى وانتظر اكتمال تنزيل ملف <strong><bdi dir="ltr">PD_Care_v1.4.1.apk</bdi></strong> على هاتفك.',
         s2Title: 'السماح بالتثبيت',
         s2: 'افتح الملف بعد التحميل، وإذا طلب الهاتف السماح بالتثبيت من المتصفح فاختر <strong>السماح</strong>.',
         s3Title: 'تأكيد التثبيت',
-        s3: 'اضغط على <strong>تثبيت (<bdi dir="ltr">Install</bdi>)</strong>. عند ظهور تنبيه الأمان الخاص بالتطبيقات خارج المتجر، اختر <strong>التثبيت على أي حال (<bdi dir="ltr">Install anyway</bdi>)</strong>.',
+        s3: 'اضغط على <strong>تثبيت (<bdi dir="ltr">Install</bdi>)</strong>، وعند ظهور تنبيه الأمان الخاص بالتطبيقات خارج المتجر اختر <strong>التثبيت على أي حال (<bdi dir="ltr">Install anyway</bdi>)</strong> لإكمال التثبيت.',
         note: 'ملاحظة: يظهر تنبيه الأمان في أندرويد تلقائياً لأن التطبيق مجاني وموزّع مباشرة خارج متجر Google Play. جميع بياناتك تبقى محفوظة محلياً داخل هاتفك فقط.',
-        ctaTitle: 'جاهز لتجربة <bdi dir="ltr">PD Care v1.4.1</bdi>؟',
+        ctaTitle: 'جاهز لتجربة تطبيق <bdi dir="ltr">PD Care v1.4.1</bdi> الآن؟',
         ctaDesc: 'حمّل النسخة الأحدث الآن واستفد من متابعة يومية منظّمة، مجانية، وتعمل بالكامل دون إنترنت.',
         ctaBtn: 'تحميل التطبيق الآن',
-        footer: '<bdi dir="ltr">PD Care v1.4.1</bdi> — ثنائي اللغة (العربية / الفرنسية)'
+        footer: '<bdi dir="ltr">PD Care v1.4.1</bdi> — ثنائي اللغة (العربية / الفرنسية)',
+        footerProf: 'الأستاذة إميمون العونية — أستاذة التعليم شبه الطبي'
       },
       fr: {
         dir: 'ltr',
@@ -1529,17 +1608,20 @@
         versionBadge: 'Version v1.4.1 • Disponible sur Android',
         heroTitle: '<span>PD Care</span> — Votre compagnon quotidien de dialyse péritonéale',
         heroDesc: 'Une application gratuite et hors ligne permettant aux patients et infirmiers de suivre les échanges quotidiens, l\'ultrafiltration (UF) et les signes cliniques en toute confidentialité.',
+        profLabel: 'Encadrement pédagogique',
+        profName: 'Mme Emimoun Laounia',
+        profRole: 'Professeur d’enseignement paramédical',
         f1: '100% Gratuit',
         f2: 'Fonctionne hors ligne',
-        f3: 'Données locales privées',
+        f3: 'Données locales sur le téléphone',
         f4: 'Espace Patient & Infirmier',
         btnText: 'Télécharger pour Android',
         demoJumpText: 'Voir les comptes démo',
-        t1: '✓ Stockage 100% local',
+        t1: '✓ 100% local et sécurisé',
         t2: '✓ Arabe / Français',
         t3: '✓ Compatible Android',
-        floatToast1: 'Échange enregistré',
-        floatToast2: 'Confidentialité locale',
+        floatToast1: 'Échange enregistré avec succès',
+        floatToast2: 'Confidentialité locale 100%',
         mockNurseTitle: 'Espace Infirmier',
         mockPatientStatus: 'Suivi stable',
         mockStatusOk: 'Stable',
@@ -1588,27 +1670,31 @@
         ctaTitle: 'Prêt à essayer PD Care v1.4.1 ?',
         ctaDesc: 'Téléchargez la dernière version dès maintenant pour un suivi organisé, gratuit et 100% hors ligne.',
         ctaBtn: 'Télécharger maintenant',
-        footer: 'PD Care v1.4.1 — Bilingue (Arabe / Français)'
+        footer: 'PD Care v1.4.1 — Bilingue (Arabe / Français)',
+        footerProf: 'Mme Emimoun Laounia — Professeur d’enseignement paramédical'
       }
     };
 
-    function toggleLang() {
-      lang = lang === 'ar' ? 'fr' : 'ar';
-      const c = content[lang];
+    let currentLang = 'ar';
+    let toastTimer;
+
+    function setLang(lang) {
+      currentLang = lang;
+      const c = translations[lang];
       document.documentElement.lang = lang;
       document.documentElement.dir = c.dir;
 
       const textIds = [
         'langBtnText', 'brandTag', 'navDemo', 'navFeatures', 'navInstall', 'navDownload',
-        'heroDesc', 'f1', 'f2', 'f3', 'f4', 'btnText', 'demoJumpText',
-        't1', 't2', 't3', 'floatToast1', 'floatToast2', 'mockNurseTitle', 'mockPatientStatus',
-        'mockStatusOk', 'mockUfChartLabel', 'mockQrLabel', 'mockQrSub', 'mockPatientTitle',
-        'mockCycles', 'mockFluidLabel', 'mockStockLabel',
-        'demoTag', 'demoTitle', 'demoDesc', 'patientRole', 'patientSub', 'patientBadge',
-        'nurseRole', 'nurseSub', 'nurseBadge', 'pIdLabel', 'nIdLabel',
-        'featTag', 'featTitle', 'featDesc', 'fc1Title', 'fc1Desc', 'fc2Title', 'fc2Desc', 'fc3Title', 'fc3Desc',
-        'stepsTag', 'stepsTitle', 'stepsSub', 's1Title', 's2Title', 's3Title',
-        'note', 'ctaDesc', 'ctaBtn'
+        'heroDesc', 'profLabel', 'profName', 'profRole', 'f1', 'f2', 'f3', 'f4',
+        'btnText', 'demoJumpText', 't1', 't2', 't3', 'floatToast1', 'floatToast2',
+        'mockNurseTitle', 'mockPatientStatus', 'mockStatusOk', 'mockUfChartLabel',
+        'mockQrLabel', 'mockQrSub', 'mockPatientTitle', 'mockCycles', 'mockFluidLabel',
+        'mockStockLabel', 'demoTag', 'demoTitle', 'demoDesc', 'patientRole', 'patientSub',
+        'patientBadge', 'nurseRole', 'nurseSub', 'nurseBadge', 'pIdLabel', 'nIdLabel',
+        'featTag', 'featTitle', 'featDesc', 'fc1Title', 'fc1Desc', 'fc2Title', 'fc2Desc',
+        'fc3Title', 'fc3Desc', 'stepsTag', 'stepsTitle', 'stepsSub', 's1Title', 's2Title',
+        's3Title', 'note', 'ctaDesc', 'ctaBtn', 'footerProf'
       ];
 
       textIds.forEach(id => {
@@ -1634,34 +1720,36 @@
       });
     }
 
-    let toastTimer;
-    function copyText(value) {
-      const showToast = () => {
-        const toast = document.getElementById('toast');
-        toast.textContent = content[lang].copiedMsg + value;
-        toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
-      };
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
 
+    function copyText(text) {
+      const msg = translations[currentLang].copiedMsg + text;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(value).then(showToast).catch(() => fallbackCopy(value, showToast));
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
       } else {
-        fallbackCopy(value, showToast);
+        fallbackCopy(text, msg);
       }
     }
 
-    function fallbackCopy(value, cb) {
-      const ta = document.createElement('textarea');
-      ta.value = value;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
+    function fallbackCopy(text, msg) {
+      const input = document.createElement('input');
+      input.value = text;
+      document.body.appendChild(input);
+      input.select();
       document.execCommand('copy');
-      document.body.removeChild(ta);
-      cb();
+      document.body.removeChild(input);
+      showToast(msg);
     }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      setLang(currentLang === 'ar' ? 'fr' : 'ar');
+    });
   </script>
 </body>
 </html>
