@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PD Care — تحميل التطبيق | Télécharger</title>
-  <meta name="description" content="PD Care v1.4.1 — رفيقك اليومي لمتابعة الديال البريتوني على أندرويد مجاناً ودون إنترنت.">
+  <meta name="description" content="PD Care v1.4.2 — رفيقك اليومي لمتابعة الديال البريتوني على أندرويد مجاناً ودون إنترنت.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317385c'/%3E%3Cpath d='M32 9 C32 9 14 29 14 41.5 C14 51.2 22.1 58 32 58 C41.9 58 50 51.2 50 41.5 C50 29 32 9 32 9 Z' fill='%23ffffff'/%3E%3Cpath d='M32 16.5 C32 16.5 19.5 31.8 19.5 41.2 C19.5 48.1 25.1 52.8 32 52.8 C38.9 52.8 44.5 48.1 44.5 41.2 C44.5 31.8 32 16.5 32 16.5 Z' fill='%2338bdf8'/%3E%3Crect x='29' y='33.5' width='6' height='15' rx='1.2' fill='%23ffffff'/%3E%3Crect x='24.5' y='38' width='15' height='6' rx='1.2' fill='%23ffffff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -243,22 +243,22 @@
       margin-bottom: 18px;
     }
 
-    /* ===== Academic Credit Card ===== */
-    .prof-card {
+    /* ===== Academic Thesis Card ===== */
+    .thesis-card {
       display: inline-flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 12px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--primary-border);
       border-radius: 15px;
-      padding: 10px 16px;
+      padding: 12px 16px;
       margin-bottom: 22px;
       box-shadow: 0 6px 18px rgba(15, 41, 66, 0.06);
       text-align: start;
-      max-width: 100%;
+      max-width: 560px;
     }
 
-    .prof-icon {
+    .thesis-icon {
       width: 38px;
       height: 38px;
       border-radius: 11px;
@@ -269,27 +269,29 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      margin-top: 2px;
     }
 
-    .prof-text {
+    .thesis-text {
       display: flex;
       flex-direction: column;
-      line-height: 1.35;
+      gap: 2px;
+      line-height: 1.4;
     }
 
-    .prof-label {
+    .thesis-label {
       font-size: 11.5px;
       font-weight: 700;
       color: var(--primary-dark);
     }
 
-    .prof-name {
+    .thesis-authors {
       font-size: 14.5px;
       font-weight: 800;
       color: var(--navy);
     }
 
-    .prof-role {
+    .thesis-title {
       font-size: 12px;
       color: var(--text-muted);
       font-weight: 500;
@@ -1000,7 +1002,7 @@
       font-size: 13.5px;
     }
 
-    .footer-prof {
+    .footer-credit {
       margin-top: 6px;
       font-size: 13px;
       font-weight: 600;
@@ -1046,7 +1048,7 @@
       .hero-desc {
         margin-inline: auto;
       }
-      .prof-card {
+      .thesis-card {
         margin-inline: auto;
       }
       .hero-checks {
@@ -1078,7 +1080,7 @@
       .nav-cta {
         padding: 10px;
       }
-      .prof-card {
+      .thesis-card {
         width: 100%;
         justify-content: flex-start;
       }
@@ -1150,7 +1152,7 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           <span id="langBtnText">Français</span>
         </button>
-        <a class="nav-cta" href="https://github.com/bkaraly77-blip/PD-care-download/releases/download/v1.4.1/PD_Care_v1.4.1.apk">
+        <a class="nav-cta" href="https://github.com/bkaraly77-blip/PD-care-download/releases/download/v1.4.2/PD_Care_v1.4.2.apk">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span id="navDownload">تحميل التطبيق</span>
         </a>
@@ -1165,7 +1167,7 @@
         <div class="hero-content">
           <div class="version-badge">
             <span class="badge-dot"></span>
-            <span id="versionBadge">الإصدار <bdi dir="ltr">v1.4.1</bdi> • متوفر الآن للأندرويد</span>
+            <span id="versionBadge">الإصدار <bdi dir="ltr">v1.4.2</bdi> • متوفر الآن للأندرويد</span>
           </div>
 
           <h1 id="heroTitle"><span><bdi dir="ltr">PD Care</bdi></span> — رفيقك اليومي لمتابعة الديال البريتوني</h1>
@@ -1174,15 +1176,15 @@
             تطبيق ذكي ومجاني يساعد مرضى الديال البريتوني والممرضين على تسجيل التبديلات اليومية، حساب صافي الترشيح الفائق (UF)، ومتابعة المؤشرات السريرية بأمان تام ودون الحاجة إلى إنترنت.
           </p>
 
-          <!-- Academic Supervision Badge -->
-          <div class="prof-card">
-            <div class="prof-icon" aria-hidden="true">
+          <!-- Graduation Thesis Credit Card -->
+          <div class="thesis-card">
+            <div class="thesis-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
             </div>
-            <div class="prof-text">
-              <span class="prof-label" id="profLabel">إعداد وإشراف بيداغوجي</span>
-              <strong class="prof-name" id="profName">الأستاذة إميمون العونية</strong>
-              <span class="prof-role" id="profRole">أستاذة التعليم شبه الطبي</span>
+            <div class="thesis-text">
+              <span class="thesis-label" id="thesisLabel">مشروع مذكرة تخرج — إعداد الطالبتين</span>
+              <strong class="thesis-authors" id="thesisAuthors">زراد أمل وزراد شيماء</strong>
+              <span class="thesis-title" id="thesisTitle">تصميم تطبيق رقمي للمساعدة في المراقبة التمريضية لمرضى الديال البريتوني</span>
             </div>
           </div>
 
@@ -1206,11 +1208,11 @@
           </div>
 
           <div class="hero-actions">
-            <a class="btn-primary" href="https://github.com/bkaraly77-blip/PD-care-download/releases/download/v1.4.1/PD_Care_v1.4.1.apk">
+            <a class="btn-primary" href="https://github.com/bkaraly77-blip/PD-care-download/releases/download/v1.4.2/PD_Care_v1.4.2.apk">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span class="btn-primary-text">
                 <strong id="btnText">تحميل التطبيق لأندرويد</strong>
-                <small>Android APK • v1.4.1 • 5.9 MB</small>
+                <small>Android APK • v1.4.2 • 5.9 MB</small>
               </span>
             </a>
 
@@ -1247,7 +1249,7 @@
                   <div class="phone-notch"></div>
                   <div class="screen-title">
                     <span id="mockNurseTitle">فضاء الممرض</span>
-                    <span style="font-size:10px;opacity:0.85;direction:ltr;">v1.4.1</span>
+                    <span style="font-size:10px;opacity:0.85;direction:ltr;">v1.4.2</span>
                   </div>
                 </div>
                 <div class="screen-body">
@@ -1469,7 +1471,7 @@
             <div class="step-card">
               <div class="step-num">1</div>
               <h3 id="s1Title">تنزيل ملف APK</h3>
-              <p id="s1">اضغط على زر التحميل بالأعلى وانتظر اكتمال تنزيل ملف <strong><bdi dir="ltr">PD_Care_v1.4.1.apk</bdi></strong> على هاتفك.</p>
+              <p id="s1">اضغط على زر التحميل بالأعلى وانتظر اكتمال تنزيل ملف <strong><bdi dir="ltr">PD_Care_v1.4.2.apk</bdi></strong> على هاتفك.</p>
             </div>
 
             <div class="step-card">
@@ -1498,10 +1500,10 @@
       <div class="container">
         <div class="cta-box">
           <div>
-            <h2 id="ctaTitle">جاهز لتجربة تطبيق <bdi dir="ltr">PD Care v1.4.1</bdi> الآن؟</h2>
+            <h2 id="ctaTitle">جاهز لتجربة تطبيق <bdi dir="ltr">PD Care v1.4.2</bdi> الآن؟</h2>
             <p id="ctaDesc">حمّل النسخة الأحدث الآن واستفد من متابعة يومية منظّمة، مجانية، وتعمل بالكامل دون إنترنت.</p>
           </div>
-          <a class="btn-white" href="https://github.com/bkaraly77-blip/PD-care-download/releases/download/v1.4.1/PD_Care_v1.4.1.apk">
+          <a class="btn-white" href="https://github.com/bkaraly77-blip/PD-care-download/releases/download/v1.4.2/PD_Care_v1.4.2.apk">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span id="ctaBtn">تحميل التطبيق الآن</span>
           </a>
@@ -1512,8 +1514,8 @@
 
   <footer>
     <div class="container">
-      <div id="footer"><bdi dir="ltr">PD Care v1.4.1</bdi> — ثنائي اللغة (العربية / الفرنسية)</div>
-      <div class="footer-prof" id="footerProf">الأستاذة إميمون العونية — أستاذة التعليم شبه الطبي</div>
+      <div id="footer"><bdi dir="ltr">PD Care v1.4.2</bdi> — ثنائي اللغة (العربية / الفرنسية)</div>
+      <div class="footer-credit" id="footerCredit">مشروع مذكرة تخرج — إعداد الطالبتين: زراد أمل وزراد شيماء</div>
     </div>
   </footer>
 
@@ -1529,12 +1531,12 @@
         navFeatures: 'المميزات',
         navInstall: 'طريقة التثبيت',
         navDownload: 'تحميل التطبيق',
-        versionBadge: 'الإصدار <bdi dir="ltr">v1.4.1</bdi> • متوفر الآن للأندرويد',
+        versionBadge: 'الإصدار <bdi dir="ltr">v1.4.2</bdi> • متوفر الآن للأندرويد',
         heroTitle: '<span><bdi dir="ltr">PD Care</bdi></span> — رفيقك اليومي لمتابعة الديال البريتوني',
         heroDesc: 'تطبيق ذكي ومجاني يساعد مرضى الديال البريتوني والممرضين على تسجيل التبديلات اليومية، حساب صافي الترشيح الفائق (UF)، ومتابعة المؤشرات السريرية بأمان تام ودون الحاجة إلى إنترنت.',
-        profLabel: 'إعداد وإشراف بيداغوجي',
-        profName: 'الأستاذة إميمون العونية',
-        profRole: 'أستاذة التعليم شبه الطبي',
+        thesisLabel: 'مشروع مذكرة تخرج — إعداد الطالبتين',
+        thesisAuthors: 'زراد أمل وزراد شيماء',
+        thesisTitle: 'تصميم تطبيق رقمي للمساعدة في المراقبة التمريضية لمرضى الديال البريتوني',
         f1: 'مجاني 100%',
         f2: 'يعمل دون إنترنت',
         f3: 'بياناتك تبقى على هاتفك',
@@ -1585,17 +1587,17 @@
         stepsTitle: 'طريقة التثبيت على أندرويد',
         stepsSub: 'ثلاث خطوات بسيطة لتشغيل التطبيق على هاتفك خلال أقل من دقيقة.',
         s1Title: 'تنزيل ملف APK',
-        s1: 'اضغط على زر التحميل بالأعلى وانتظر اكتمال تنزيل ملف <strong><bdi dir="ltr">PD_Care_v1.4.1.apk</bdi></strong> على هاتفك.',
+        s1: 'اضغط على زر التحميل بالأعلى وانتظر اكتمال تنزيل ملف <strong><bdi dir="ltr">PD_Care_v1.4.2.apk</bdi></strong> على هاتفك.',
         s2Title: 'السماح بالتثبيت',
         s2: 'افتح الملف بعد التحميل، وإذا طلب الهاتف السماح بالتثبيت من المتصفح فاختر <strong>السماح</strong>.',
         s3Title: 'تأكيد التثبيت',
         s3: 'اضغط على <strong>تثبيت (<bdi dir="ltr">Install</bdi>)</strong>، وعند ظهور تنبيه الأمان الخاص بالتطبيقات خارج المتجر اختر <strong>التثبيت على أي حال (<bdi dir="ltr">Install anyway</bdi>)</strong> لإكمال التثبيت.',
         note: 'ملاحظة: يظهر تنبيه الأمان في أندرويد تلقائياً لأن التطبيق مجاني وموزّع مباشرة خارج متجر Google Play. جميع بياناتك تبقى محفوظة محلياً داخل هاتفك فقط.',
-        ctaTitle: 'جاهز لتجربة تطبيق <bdi dir="ltr">PD Care v1.4.1</bdi> الآن؟',
+        ctaTitle: 'جاهز لتجربة تطبيق <bdi dir="ltr">PD Care v1.4.2</bdi> الآن؟',
         ctaDesc: 'حمّل النسخة الأحدث الآن واستفد من متابعة يومية منظّمة، مجانية، وتعمل بالكامل دون إنترنت.',
         ctaBtn: 'تحميل التطبيق الآن',
-        footer: '<bdi dir="ltr">PD Care v1.4.1</bdi> — ثنائي اللغة (العربية / الفرنسية)',
-        footerProf: 'الأستاذة إميمون العونية — أستاذة التعليم شبه الطبي'
+        footer: '<bdi dir="ltr">PD Care v1.4.2</bdi> — ثنائي اللغة (العربية / الفرنسية)',
+        footerCredit: 'مشروع مذكرة تخرج — إعداد الطالبتين: زراد أمل وزراد شيماء'
       },
       fr: {
         dir: 'ltr',
@@ -1605,12 +1607,12 @@
         navFeatures: 'Fonctionnalités',
         navInstall: 'Installation',
         navDownload: 'Télécharger',
-        versionBadge: 'Version v1.4.1 • Disponible sur Android',
+        versionBadge: 'Version v1.4.2 • Disponible sur Android',
         heroTitle: '<span>PD Care</span> — Votre compagnon quotidien de dialyse péritonéale',
         heroDesc: 'Une application gratuite et hors ligne permettant aux patients et infirmiers de suivre les échanges quotidiens, l\'ultrafiltration (UF) et les signes cliniques en toute confidentialité.',
-        profLabel: 'Encadrement pédagogique',
-        profName: 'Mme Emimoun Laounia',
-        profRole: 'Professeur d’enseignement paramédical',
+        thesisLabel: 'Projet de Mémoire de Fin d’Études — Réalisé par',
+        thesisAuthors: 'Zerrad Amel & Zerrad Chaima',
+        thesisTitle: 'Conception d\'une application numérique d\'aide à la surveillance infirmière des patients sous dialyse péritonéale.',
         f1: '100% Gratuit',
         f2: 'Fonctionne hors ligne',
         f3: 'Données locales sur le téléphone',
@@ -1661,17 +1663,17 @@
         stepsTitle: 'Comment installer sur Android',
         stepsSub: 'Trois étapes simples pour démarrer en moins d\'une minute.',
         s1Title: 'Télécharger l\'APK',
-        s1: 'Appuyez sur le bouton de téléchargement ci-dessus et attendez la fin du fichier <strong>PD_Care_v1.4.1.apk</strong>.',
+        s1: 'Appuyez sur le bouton de téléchargement ci-dessus et attendez la fin du fichier <strong>PD_Care_v1.4.2.apk</strong>.',
         s2Title: 'Autoriser l\'installation',
         s2: 'Ouvrez le fichier téléchargé. Si Android demande d\'autoriser cette source, appuyez sur <strong>Autoriser</strong>.',
         s3Title: 'Confirmer l\'installation',
         s3: 'Appuyez sur <strong>Installer</strong>. Si un avertissement de sécurité s\'affiche, choisissez <strong>Installer quand même</strong>.',
         note: 'Remarque : Cet avertissement s\'affiche automatiquement car l\'application est distribuée gratuitement hors Google Play. Toutes vos données restent stockées uniquement sur votre téléphone.',
-        ctaTitle: 'Prêt à essayer PD Care v1.4.1 ?',
+        ctaTitle: 'Prêt à essayer PD Care v1.4.2 ?',
         ctaDesc: 'Téléchargez la dernière version dès maintenant pour un suivi organisé, gratuit et 100% hors ligne.',
         ctaBtn: 'Télécharger maintenant',
-        footer: 'PD Care v1.4.1 — Bilingue (Arabe / Français)',
-        footerProf: 'Mme Emimoun Laounia — Professeur d’enseignement paramédical'
+        footer: 'PD Care v1.4.2 — Bilingue (Arabe / Français)',
+        footerCredit: 'Projet de Mémoire de Fin d’Études — Réalisé par : Zerrad Amel & Zerrad Chaima'
       }
     };
 
@@ -1686,7 +1688,7 @@
 
       const textIds = [
         'langBtnText', 'brandTag', 'navDemo', 'navFeatures', 'navInstall', 'navDownload',
-        'heroDesc', 'profLabel', 'profName', 'profRole', 'f1', 'f2', 'f3', 'f4',
+        'heroDesc', 'thesisLabel', 'thesisAuthors', 'thesisTitle', 'f1', 'f2', 'f3', 'f4',
         'btnText', 'demoJumpText', 't1', 't2', 't3', 'floatToast1', 'floatToast2',
         'mockNurseTitle', 'mockPatientStatus', 'mockStatusOk', 'mockUfChartLabel',
         'mockQrLabel', 'mockQrSub', 'mockPatientTitle', 'mockCycles', 'mockFluidLabel',
@@ -1694,7 +1696,7 @@
         'patientBadge', 'nurseRole', 'nurseSub', 'nurseBadge', 'pIdLabel', 'nIdLabel',
         'featTag', 'featTitle', 'featDesc', 'fc1Title', 'fc1Desc', 'fc2Title', 'fc2Desc',
         'fc3Title', 'fc3Desc', 'stepsTag', 'stepsTitle', 'stepsSub', 's1Title', 's2Title',
-        's3Title', 'note', 'ctaDesc', 'ctaBtn', 'footerProf'
+        's3Title', 'note', 'ctaDesc', 'ctaBtn', 'footerCredit'
       ];
 
       textIds.forEach(id => {
